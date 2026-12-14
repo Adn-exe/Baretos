@@ -1,5 +1,9 @@
 ---
 import { crunchReasons } from '../src/data/crunchReasons';
+interface Props {
+  showCta?: boolean;
+}
+const { showCta = true } = Astro.props;
 ---
 
 <section class="why-home" id="why-choose-us" aria-labelledby="why-home-title">
@@ -17,10 +21,12 @@ import { crunchReasons } from '../src/data/crunchReasons';
         <p class="why-lead">
           From direct relationships with Kerala’s Nendran banana growers to hygienic processing and vibrant packaging, we deliver consistent crunch and authentic flavour for consumers and retail partners alike.
         </p>
-        <a class="why-cta" href="/about/#beyond-crunch">
-          <span>Explore our standards</span>
-          <span aria-hidden="true">&rsaquo;</span>
-        </a>
+        {showCta && (
+          <a class="why-cta" href="/why-choose-us/">
+            <span>Explore our standards</span>
+            <span aria-hidden="true">&rsaquo;</span>
+          </a>
+        )}
       </div>
 
       <div class="why-photo">

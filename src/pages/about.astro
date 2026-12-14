@@ -1,34 +1,6 @@
 ---
-import { crunchReasons } from '../data/crunchReasons';
 import Site from '../layouts/Site.astro';
 import PurposeHero from '../../components/PurposeHero.astro';
-
-const partnerCommitments = [
-  {
-    title: 'Selected Nendran Bananas',
-    text: 'Carefully selected Kerala-grown Nendran bananas chosen for maturity and firmness.'
-  },
-  {
-    title: 'Direct Grower Relationships',
-    text: 'Direct sourcing from banana growers keeps us closely connected to the land.'
-  },
-  {
-    title: 'Hygienic Food Processing',
-    text: 'Prepared and packed with strict attention to hygiene and quality at every stage.'
-  },
-  {
-    title: 'Consistent Flavour & Appeal',
-    text: 'Contemporary flavour innovation paired with vibrant packaging and clear communication.'
-  },
-  {
-    title: 'Quality-Focused Handling',
-    text: 'Thoughtful packaging, handling and distribution built to preserve every crunch.'
-  },
-  {
-    title: 'Indian & Global Markets',
-    text: 'Products developed for recognition across diverse retail environments worldwide.'
-  }
-];
 
 const flavours = [
   {
@@ -100,29 +72,6 @@ const mission = [
     text: 'To create a commercially successful and sustainable enterprise that contributes positively to the communities and industries it serves.'
   }
 ];
-
-const values = [
-  {
-    icon: 'mastery',
-    title: 'Mastery First',
-    text: 'We believe excellence is achieved through attention to detail. From ingredient selection and product development to manufacturing and brand presentation, every stage deserves care and precision.'
-  },
-  {
-    icon: 'inclusive',
-    title: 'Inclusive Success',
-    text: 'We measure success through shared progress. Our ambition is to build meaningful, long-term relationships that benefit employees, farmers, investors, business partners and consumers alike.'
-  },
-  {
-    icon: 'hygiene',
-    title: 'Uncompromising Hygiene',
-    text: 'Hygiene is not an additional feature. It is a fundamental responsibility that guides our approach to facilities, manufacturing practices, product handling and quality management.'
-  },
-  {
-    icon: 'integrity',
-    title: 'Integrity in Every Decision',
-    text: 'We believe strong businesses are built on transparency, accountability and trust. These principles guide our relationships and our long-term ambitions.'
-  }
-];
 ---
 
 <Site
@@ -180,31 +129,6 @@ const values = [
           <dd>Generations of banana cultivation have shaped Kerala’s distinctive snacking heritage.</dd>
         </div>
       </dl>
-    </div>
-  </section>
-
-  <!-- 3. Beyond the Crunch & The Art of the Perfect Crunch -->
-  <section class="crunch-band" id="beyond-crunch" aria-labelledby="crunch-title">
-    <div class="wrap">
-      <div class="crunch-header">
-        <div>
-          <p class="eyebrow">BanaKnows · Beyond the Crunch</p>
-          <h2 id="crunch-title">Six reasons to love <em>every bite.</em></h2>
-        </div>
-        <p class="crunch-sub">
-          Creating a memorable banana chip is a careful balance of ingredient quality, preparation, seasoning and consistency—combining Kerala’s snacking heritage with contemporary food-production practices.
-        </p>
-      </div>
-
-      <div class="reasons-grid">
-        {crunchReasons.map(reason => (
-          <article class="reason-card reveal-card">
-            <img class="reason-icon" src={'/assets/reasons/' + reason.icon + '.png'} alt="" width="48" height="48" loading="lazy" />
-            <h3>{reason.title}</h3>
-            <p>{reason.text}</p>
-          </article>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -313,123 +237,6 @@ const values = [
           Looking ahead, Baretos International’s ambition includes establishing a self-sustaining network of manufacturing units and sustainable farms—strengthening our ability to deliver consistent quality while creating shared value for farmers, employees, business partners and consumers.
         </p>
         <p class="ambition-signoff">Local Heritage. Global Mindset.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. The Values That Define Us -->
-  <section class="values-band" id="values" aria-labelledby="values-title">
-    <div class="wrap values-wrap">
-      <div class="values-head">
-        <p class="eyebrow">Our Foundation</p>
-        <h2 id="values-title">The values that <em>define us.</em></h2>
-        <p class="values-lead">
-          Every relationship we build and every pack we ship is anchored in four non-negotiable principles.
-        </p>
-      </div>
-
-      <ol class="values-timeline">
-        {values.map(item => (
-          <li class="value-step reveal-card">
-            <div class="value-rail" aria-hidden="true">
-              <div class="value-icon-box">
-                {item.icon === 'mastery' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="6" />
-                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                  </svg>
-                )}
-                {item.icon === 'inclusive' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                )}
-                {item.icon === 'hygiene' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                )}
-                {item.icon === 'integrity' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                  </svg>
-                )}
-              </div>
-              <span class="value-line"></span>
-            </div>
-            <div class="value-body">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 7b. Our Commitment to Retail & Distribution Partners -->
-  <section class="partners-band wrap" id="partners" aria-labelledby="partners-title">
-    <div class="partners-header">
-      <span class="partners-pill">Retail &amp; Distribution</span>
-      <h2 id="partners-title">Shared progress across <em>every shelf.</em></h2>
-      <p class="partners-sub">
-        Baretos International connects direct agricultural sourcing and hygienic manufacturing to quality-conscious distribution and in-house digital marketing across India and international markets.
-      </p>
-    </div>
-
-    <div class="partners-grid">
-      {partnerCommitments.map(item => (
-        <article class="partner-item reveal-card">
-          <span class="partner-check" aria-hidden="true">✓</span>
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="partners-action">
-      <a class="cta" href="/contact/">Partner with Baretos <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-
-  <!-- 8. Global Ambition & Future of Kerala Snacking -->
-  <section class="future-band wrap" id="future" aria-labelledby="future-title">
-    <div class="future-card">
-      <div class="future-copy">
-        <p class="eyebrow">A Brand With Global Ambition · Local Heritage. Global Mindset.</p>
-        <h2 id="future-title">The future of <em>Kerala snacking.</em></h2>
-        <p class="future-lead">The world is ready for a different kind of crunch.</p>
-        <p>
-          Great food has the power to cross borders, connect cultures and create memorable experiences. By combining regional authenticity with contemporary flavour innovation, vibrant packaging and an international brand outlook, we are creating a fresh identity for one of Kerala’s most iconic snacks.
-        </p>
-        <p class="closing-motto">
-          Our roots will always remain in Kerala. <strong>Our ambitions extend far beyond.</strong>
-        </p>
-        <div class="future-actions">
-          <a class="cta" href="/products/#range-bana-knows">
-            Explore BanaKnows <span aria-hidden="true">↗</span>
-          </a>
-          <a class="cta cta-outline" href="/products/">
-            All Baretos Brands <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="future-seal" aria-label="BanaKnows brand promise">
-        <p class="seal-eyebrow">BanaKnows</p>
-        <p class="seal-quote">The Finest of Kerala.<br /><em>A Crunch for the World.</em></p>
-        <img
-          src="/assets/profile/collection.webp"
-          alt="BanaKnows five-flavour banana chips collection"
-          loading="lazy"
-        />
       </div>
     </div>
   </section>

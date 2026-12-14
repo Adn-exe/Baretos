@@ -1,0 +1,458 @@
+---
+import Site from '../layouts/Site.astro';
+import WhyChooseUsHome from '../../components/WhyChooseUsHome.astro';
+
+const values = [
+  {
+    icon: 'mastery',
+    title: 'Mastery First',
+    text: 'We believe excellence is achieved through attention to detail. From ingredient selection and product development to manufacturing and brand presentation, every stage deserves care and precision.'
+  },
+  {
+    icon: 'inclusive',
+    title: 'Inclusive Success',
+    text: 'We measure success through shared progress. Our ambition is to build meaningful, long-term relationships that benefit employees, farmers, investors, business partners and consumers alike.'
+  },
+  {
+    icon: 'hygiene',
+    title: 'Uncompromising Hygiene',
+    text: 'Hygiene is not an additional feature. It is a fundamental responsibility that guides our approach to facilities, manufacturing practices, product handling and quality management.'
+  },
+  {
+    icon: 'integrity',
+    title: 'Integrity in Every Decision',
+    text: 'We believe strong businesses are built on transparency, accountability and trust. These principles guide our relationships and our long-term ambitions.'
+  }
+];
+
+const partnerCommitments = [
+  {
+    title: 'Selected Nendran Bananas',
+    text: 'Carefully selected Kerala-grown Nendran bananas chosen for maturity and firmness.'
+  },
+  {
+    title: 'Direct Grower Relationships',
+    text: 'Direct sourcing from banana growers keeps us closely connected to the land.'
+  },
+  {
+    title: 'Hygienic Food Processing',
+    text: 'Prepared and packed with strict attention to hygiene and quality at every stage.'
+  },
+  {
+    title: 'Consistent Flavour & Appeal',
+    text: 'Contemporary flavour innovation paired with vibrant packaging and clear communication.'
+  },
+  {
+    title: 'Quality-Focused Handling',
+    text: 'Thoughtful packaging, handling and distribution built to preserve every crunch.'
+  },
+  {
+    title: 'Indian & Global Markets',
+    text: 'Products developed for recognition across diverse retail environments worldwide.'
+  }
+];
+---
+
+<Site
+  title="Why Choose Us | Baretos International"
+  description="Discover why retailers, distributors, and consumers choose Baretos International and BanaKnows Kerala banana chips—direct origin sourcing, core values, and retail commitment."
+>
+  <WhyChooseUsHome showCta={false} />
+
+  <!-- The Values That Define Us -->
+  <section class="values-band" id="values" aria-labelledby="values-title">
+    <div class="wrap values-wrap">
+      <div class="values-head">
+        <p class="eyebrow">Our Foundation</p>
+        <h2 id="values-title">The values that <em>define us.</em></h2>
+        <p class="values-lead">
+          Every relationship we build and every pack we ship is anchored in four non-negotiable principles.
+        </p>
+      </div>
+
+      <ol class="values-timeline">
+        {values.map(item => (
+          <li class="value-step reveal-card">
+            <div class="value-rail" aria-hidden="true">
+              <div class="value-icon-box">
+                {item.icon === 'mastery' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                )}
+                {item.icon === 'inclusive' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                )}
+                {item.icon === 'hygiene' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                )}
+                {item.icon === 'integrity' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                )}
+              </div>
+              <span class="value-line"></span>
+            </div>
+            <div class="value-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Our Commitment to Retail & Distribution Partners -->
+  <section class="partners-band wrap" id="partners" aria-labelledby="partners-title">
+    <div class="partners-header">
+      <span class="partners-pill">Retail &amp; Distribution</span>
+      <h2 id="partners-title">Shared progress across <em>every shelf.</em></h2>
+      <p class="partners-sub">
+        Baretos International connects direct agricultural sourcing and hygienic manufacturing to quality-conscious distribution and in-house digital marketing across India and international markets.
+      </p>
+    </div>
+
+    <div class="partners-grid">
+      {partnerCommitments.map(item => (
+        <article class="partner-item reveal-card">
+          <span class="partner-check" aria-hidden="true">✓</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="partners-action">
+      <a class="cta" href="/contact/">Partner with Baretos <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <!-- Global Ambition & Future of Kerala Snacking -->
+  <section class="future-band wrap" id="future" aria-labelledby="future-title">
+    <div class="future-card">
+      <div class="future-copy">
+        <p class="eyebrow">A Brand With Global Ambition · Local Heritage. Global Mindset.</p>
+        <h2 id="future-title">The future of <em>Kerala snacking.</em></h2>
+        <p class="future-lead">The world is ready for a different kind of crunch.</p>
+        <p>
+          Great food has the power to cross borders, connect cultures and create memorable experiences. By combining regional authenticity with contemporary flavour innovation, vibrant packaging and an international brand outlook, we are creating a fresh identity for one of Kerala’s most iconic snacks.
+        </p>
+        <p class="closing-motto">
+          Our roots will always remain in Kerala. <strong>Our ambitions extend far beyond.</strong>
+        </p>
+        <div class="future-actions">
+          <a class="cta" href="/products/#range-bana-knows">
+            Explore BanaKnows <span aria-hidden="true">↗</span>
+          </a>
+          <a class="cta cta-outline" href="/products/">
+            All Baretos Brands <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="future-seal" aria-label="BanaKnows brand promise">
+        <p class="seal-eyebrow">BanaKnows</p>
+        <p class="seal-quote">The Finest of Kerala.<br /><em>A Crunch for the World.</em></p>
+        <img
+          src="/assets/profile/collection.webp"
+          alt="BanaKnows five-flavour banana chips collection"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  /* Values Timeline */
+  .values-band {
+    background: var(--sage);
+    border-block: 1px solid var(--line);
+    padding-block: var(--section-space);
+  }
+  .values-wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .values-head {
+    position: sticky;
+    top: 108px;
+  }
+  .values-head .eyebrow {
+    color: var(--leaf);
+    margin-bottom: 10px;
+  }
+  .values-head h2 {
+    font-size: clamp(38px, 4.2vw, 62px);
+    color: var(--leaf);
+    margin: 0 0 14px;
+  }
+  .values-lead {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 38ch;
+  }
+
+  .values-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .value-step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: clamp(18px, 2.5vw, 28px);
+  }
+  .value-rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .value-icon-box {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--leaf);
+    box-shadow: 0 4px 12px #19251c0a;
+  }
+  .value-icon-box svg {
+    width: 20px;
+    height: 20px;
+  }
+  .value-line {
+    width: 1px;
+    flex: 1;
+    min-height: 28px;
+    background: var(--line);
+    margin-block: 6px;
+  }
+  .value-step:last-child .value-line {
+    display: none;
+  }
+  .value-body {
+    padding-top: 6px;
+    padding-bottom: clamp(26px, 3.5vw, 40px);
+  }
+  .value-step:last-child .value-body {
+    padding-bottom: 0;
+  }
+  .value-body h3 {
+    font-family: var(--body);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .value-body p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.68;
+    max-width: 60ch;
+  }
+
+  /* Retail & Distribution Partners */
+  .partners-band {
+    padding-top: var(--section-space);
+  }
+  .partners-header {
+    margin-bottom: clamp(32px, 4.5vw, 52px);
+  }
+  .partners-pill {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--leaf);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .partners-header h2 {
+    font-size: clamp(38px, 4.4vw, 66px);
+    color: var(--leaf);
+    line-height: 1.04;
+    margin: 0 0 14px;
+  }
+  .partners-sub {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.68;
+    max-width: 62ch;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.8vw, 44px) clamp(24px, 4vw, 52px);
+  }
+  .partner-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .partner-check {
+    color: var(--leaf);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    flex: none;
+  }
+  .partner-item h3 {
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+  .partner-item p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.62;
+    max-width: 34ch;
+  }
+  .partners-action {
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+  .partners-action .cta {
+    margin-top: 0;
+  }
+
+  /* Future of Kerala Snacking */
+  .future-band { padding-block: var(--section-space); }
+  .future-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: clamp(28px, 5vw, 68px);
+    align-items: center;
+    padding: clamp(28px, 4.5vw, 64px);
+    background: var(--apricot);
+    color: var(--leaf);
+    border-radius: 48px 16px 48px 16px;
+  }
+  .future-copy h2 {
+    color: var(--leaf);
+    font-size: clamp(40px, 4.4vw, 68px);
+    margin: 14px 0 14px;
+  }
+  .future-lead {
+    font-family: var(--display);
+    font-size: clamp(22px, 2vw, 28px);
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .future-copy p:not(.eyebrow):not(.future-lead) {
+    color: var(--ink);
+    line-height: 1.7;
+    max-width: 54ch;
+  }
+  .closing-motto { margin-top: 14px; font-size: 17px; }
+  .future-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .future-actions .cta { margin-top: 0; }
+  .cta-outline {
+    background: transparent;
+    color: var(--leaf);
+    border: 1.5px solid var(--leaf);
+  }
+  .cta-outline:hover {
+    background: var(--leaf);
+    color: var(--cream);
+  }
+
+  .future-seal {
+    text-align: center;
+    background: var(--cream);
+    padding: 28px 24px 20px;
+    border-radius: 36px 12px 36px 12px;
+    box-shadow: 0 18px 36px #19251c16;
+  }
+  .seal-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--leaf);
+  }
+  .seal-quote {
+    font-family: var(--display);
+    font-size: clamp(26px, 2.4vw, 34px);
+    line-height: 1.12;
+    color: var(--leaf);
+    margin: 8px 0 18px;
+  }
+  .future-seal img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px 6px 20px 6px;
+  }
+
+  /* Scroll-driven entry animations (Modern Web Guidance: compositor-only, reduced-motion safe) */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes card-rise {
+        from {
+          opacity: 0.25;
+          translate: 0 22px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+      .reveal-card {
+        animation: card-rise auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .values-wrap,
+    .future-card {
+      grid-template-columns: 1fr;
+    }
+    .values-head {
+      position: static;
+    }
+  }
+  @media (max-width: 580px) {
+    .partners-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

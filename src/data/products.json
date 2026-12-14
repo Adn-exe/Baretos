@@ -5,7 +5,8 @@
     "colour": "#f3dcd3",
     "brand": "Bumbee",
     "shadow": "#9b2920",
-    "light": "#f79b74"
+    "light": "#f79b74",
+    "tastingNote": "Rich, tangy tomato seasoning on crisp, light-textured snacks."
   },
   {
     "name": "Creamy Onion",
@@ -13,7 +14,8 @@
     "colour": "#e0e7d3",
     "brand": "Bumbee",
     "shadow": "#344e32",
-    "light": "#bfd894"
+    "light": "#bfd894",
+    "tastingNote": "Smooth, savoury onion and herb flavour with a satisfying crunch."
   },
   {
     "name": "Lemon Chilli",
@@ -21,7 +23,8 @@
     "colour": "#f4e6bd",
     "brand": "Bumbee",
     "shadow": "#7c541a",
-    "light": "#ffdb69"
+    "light": "#ffdb69",
+    "tastingNote": "Zesty citrus brightness balanced with a gentle chilli kick."
   },
   {
     "name": "Classic Pink Salt",
