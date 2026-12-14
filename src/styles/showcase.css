@@ -1,0 +1,128 @@
+@tailwind utilities;
+
+.discover { position:relative; isolation:isolate; color:var(--cream); margin-bottom:var(--section-space); }
+.showcase {
+  height:88vh; height:88svh; min-height:420px; border-radius:8px;
+  background:var(--leaf); color:var(--cream); touch-action:pan-y;
+  contain:layout paint;
+  --ease:cubic-bezier(.64,0,.22,1);
+}
+.scene {overflow:hidden;background:linear-gradient(115deg,var(--shadow),var(--light))}
+.scene-backdrop {width:100%;height:100%;object-fit:cover;display:block}
+.showcase::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at bottom left, #170b0dea, transparent 60%),
+    linear-gradient(to top,#1b0c0f70,transparent 45%);
+}
+.scene-pack {
+  position:absolute; height:76%; width:60%; left:25%; top:7%;
+  transform:translateZ(0) rotate(7deg);
+  will-change:transform;
+  /* Short contact shadow plus the wider cast shadow from the upper-left studio light. */
+  filter:drop-shadow(2px 3px 1.5px rgb(32 14 7 / 55%))
+         drop-shadow(clamp(9px,1.5vw,26px) clamp(12px,1.9vw,32px) clamp(4px,.55vw,10px) rgb(42 16 8 / 44%));
+}
+.pack-surface {
+  position:relative; width:100%; height:100%; isolation:isolate;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pack-surface {animation:packet-drift 7s ease-in-out infinite}
+  .scene[aria-hidden="true"] .pack-surface {animation-play-state:paused}
+  .entering .pack-surface {animation-delay:.95s}
+}
+@keyframes packet-drift {
+  0%, 100% {transform:none}
+  50% {transform:translateY(-3px) rotate(.45deg)}
+}
+.pack-surface img {
+  display:block; width:100%; height:100%; object-fit:contain;
+  filter:contrast(.96) saturate(.94);
+}
+/* Restrict the reflected set colour and directional light to the printed film. */
+.pack-surface::before, .pack-surface::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  mask:var(--silhouette) center / contain no-repeat;
+}
+.pack-surface::before {
+  z-index:1; mix-blend-mode:soft-light;
+  background:linear-gradient(115deg,var(--light) 12%,transparent 48%,var(--shadow) 82%);
+  opacity:.78;
+}
+.pack-surface::after {
+  z-index:2; mix-blend-mode:multiply;
+  background:linear-gradient(125deg,transparent 35%,color-mix(in srgb,var(--shadow) 38%,transparent) 82%);
+}
+.copy-stack {
+  display:grid;position:absolute;left:5%;bottom:7%;width:62%;z-index:2;
+  pointer-events:none;
+}
+.scene-copy {grid-area:1/1;align-self:end}
+.flavour-badge {
+  display:block; width:clamp(106px,11vw,172px); height:clamp(70px,10svh,115px);
+  object-fit:contain; object-position:left bottom; margin-bottom:12px;
+  filter:brightness(1.15) drop-shadow(0 1px 2px #100604cc) drop-shadow(0 3px 6px #18090560);
+}
+.scene-copy h2 {color:inherit;font-size:clamp(48px,6.6vw,106px);line-height:1.04;margin-bottom:8px}
+.scene-copy p.word-mask {
+  display:block;white-space:normal;line-height:1.4;font-size:clamp(16px,1.45vw,23px);
+  --word:2;
+}
+.copy-in .flavour-badge {animation:badge-in .65s var(--ease) 100ms both}
+.copy-out .flavour-badge {animation:badge-out .48s var(--ease) both}
+@keyframes badge-in {from {opacity:0;transform:translateY(calc(var(--direction, 1) * 14px))}}
+@keyframes badge-out {to {opacity:0;transform:translateY(calc(var(--direction, 1) * -12px))}}
+.word-mask {display:inline-block;vertical-align:bottom;clip-path:inset(0 -.08em);white-space:pre}
+.word-mask > span {display:inline-block;padding-block:.03em}
+.copy-in .word-mask > span {animation:word-in .65s var(--ease) both;animation-delay:calc(140ms + var(--word,0)*55ms)}
+.copy-out .word-mask > span {animation:word-out .48s var(--ease) both;animation-delay:calc(var(--word,0)*35ms)}
+@keyframes word-in {from{transform:translateY(calc(var(--direction)*116%))}to{transform:none}}
+@keyframes word-out {to{transform:translateY(calc(var(--direction)*-116%))}}
+.previews {position:absolute;right:5%;bottom:7%;display:flex;gap:9px;z-index:2}
+.previews button {display:grid;place-items:center;width:clamp(54px,5.4vw,88px);aspect-ratio:.8;border-radius:7px;border:1px solid #fff9;background:linear-gradient(150deg,var(--light),var(--shadow));padding:6px;transition:transform .2s}
+.previews img {display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+.previews button:hover {transform:translateY(-4px)}
+.previews button:focus-visible {outline:3px solid white;outline-offset:3px}
+.showcase-browse {
+  position:absolute; top:0; right:0; z-index:3;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:11px 16px 11px 20px; border-radius:0 8px 0 22px;
+  background:rgba(20,10,6,.72);
+  border-left:1px solid rgba(255,255,255,.22); border-bottom:1px solid rgba(255,255,255,.22);
+  color:var(--cream); font-size:13px; font-weight:600; letter-spacing:.01em;
+  transition:background .22s ease, border-color .22s ease;
+}
+.showcase-browse .browse-arrow {
+  display:grid; place-items:center; width:26px; height:26px; border-radius:50%;
+  background:var(--yellow); color:var(--leaf); font-size:14px; line-height:1;
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+.showcase-browse:hover,
+.showcase-browse:focus-visible {
+  background:rgba(20,10,6,.56); border-color:rgba(253,227,0,.7);
+  text-decoration:none;
+}
+.showcase-browse:hover .browse-arrow,
+.showcase-browse:focus-visible .browse-arrow {
+  transform:translate(1.5px,-1.5px);
+}
+.entering {animation:flavour-reveal .9s var(--ease) both}
+.entering .scene-pack {animation:pack-arrives .95s cubic-bezier(.2,.7,.25,1) both}
+@keyframes flavour-reveal {from{clip-path:circle(0 at var(--origin))}to{clip-path:circle(160% at var(--origin))}}
+@keyframes pack-arrives {from{transform:translate(5%,1%) rotate(12deg) scale(.94)}}
+@media(max-width:700px) {
+  .showcase {min-height:510px}
+  .showcase::after {background:linear-gradient(to top,#14090df5 3%,#160b0ba8 32%,transparent 64%)}
+  .scene-pack {top:4%;height:min(54%, calc(92% - 220px));width:85%;left:7.5%}
+  .copy-stack {bottom:calc(4% + 76px);width:90%}
+  .flavour-badge {width:104px;height:clamp(55px,8svh,78px);margin-bottom:8px}
+  .scene-copy h2 {font-size:clamp(40px,11.8vw,64px);margin-bottom:5px}
+  .scene-copy p.word-mask {font-size:clamp(14px,3.9vw,18px)}
+  .previews {bottom:4%;gap:7px}.previews button{width:46px}
+  .showcase-browse {padding:8px 12px 8px 14px;gap:8px;font-size:12px;border-radius:0 8px 0 18px}
+  .showcase-browse .browse-arrow {width:22px;height:22px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .entering,.entering .scene-pack,.scene-copy .word-mask > span,.scene-copy .flavour-badge {animation:none}
+  .copy-out {visibility:hidden}
+  .previews button,.showcase-browse,.showcase-browse .browse-arrow {transition:none}
+}

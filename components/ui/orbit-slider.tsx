@@ -1,0 +1,107 @@
+"use client";
+
+import { useRef, useState, type CSSProperties } from 'react';
+
+import { packImage as imagePath, type FeaturedProduct as Product } from '@/src/data/catalog';
+
+const palette = (slide: Product) => ({'--light': slide.light, '--shadow': slide.shadow}) as CSSProperties;
+
+const backdrop = (product: Product) => `/assets/scenes/${product.file}.webp`;
+const badge = (product: Product) => `/assets/profile/${product.flyer}-badge.png`;
+
+async function decodeImage(src: string) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+}
+
+export function OrbitSlider({slides}: {slides: Product[]}) {
+  const [current, setCurrent] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [direction, setDirection] = useState(1);
+  const [origin, setOrigin] = useState('88% 88%');
+  const request = useRef(0);
+  const touch = useRef<[number, number] | null>(null);
+  const host = useRef<HTMLElement>(null);
+
+  async function select(next: number, point = '88% 88%') {
+    const ticket = ++request.current;
+    const index = (next + slides.length) % slides.length;
+    if (index === current) return;
+    const product = slides[index];
+    await Promise.allSettled([imagePath(product), backdrop(product), badge(product)].map(decodeImage));
+    if (ticket !== request.current) return;
+    setDirection(next < current ? -1 : 1);
+    setOrigin(point);
+    setPrevious(current);
+    setCurrent(index);
+  }
+
+  if (!slides.length) return null;
+  const slide = slides[current];
+  return <section ref={host} className="showcase relative isolate overflow-hidden" aria-label="BanaKnows flavours" aria-roledescription="carousel"
+    onKeyDown={event => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        void select(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    }}
+    onTouchStart={event => { touch.current = [event.touches[0].clientX, event.touches[0].clientY]; }}
+    onTouchCancel={() => {touch.current = null;}}
+    onTouchEnd={event => {
+      if (!touch.current) return;
+      const dx = event.changedTouches[0].clientX - touch.current[0];
+      const dy = event.changedTouches[0].clientY - touch.current[1];
+      touch.current = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) void select(current + (dx < 0 ? 1 : -1));
+    }}>
+    <a className="showcase-browse" href="/products/">
+      <span>Explore all products</span>
+      <span className="browse-arrow" aria-hidden="true">↗</span>
+    </a>
+    {(previous === null ? [current] : [previous, current]).map(index => {
+      const product = slides[index];
+      const entering = index === current && previous !== null;
+      return <div key={index} aria-hidden={index !== current} className={'scene absolute inset-0' + (entering ? ' entering' : '')}
+        style={{...palette(product), '--origin': origin} as CSSProperties}>
+        <img className="scene-backdrop" src={backdrop(product)} alt="" draggable={false} />
+        <div className="scene-pack">
+          <div className="pack-surface" style={{'--silhouette': `url("${imagePath(product)}")`} as CSSProperties}>
+            <img src={imagePath(product)} alt={product.brand + ' ' + product.name + ' pack'} draggable={false}/>
+          </div>
+        </div>
+
+      </div>;
+    })}
+    <div className="copy-stack" style={{'--direction': direction} as CSSProperties}>
+      {(previous === null ? [current] : [previous, current]).map(index => {
+        const product = slides[index];
+        const phase = previous === null ? '' : index === current ? 'copy-in' : 'copy-out';
+        return <div key={index} className={'scene-copy ' + phase} aria-hidden={index !== current}>
+          <img className="flavour-badge" src={badge(product)} alt={product.showcase.badge} />
+          <h2>{product.name.split(' ').map((word, position) =>
+            <span key={position} className="word-mask" style={{'--word': position} as CSSProperties}>
+              <span>{word}</span>{' '}
+            </span>
+          )}</h2>
+          <p className="word-mask"><span>{product.showcase.tagline}</span></p>
+        </div>;
+      })}
+    </div>
+    <div className="previews" role="group" aria-label="Choose another flavour">
+      {Array.from({length:slides.length - 1}, (_,offset) => {
+        const index = (current + offset + 1) % slides.length;
+        const product = slides[index];
+        return <button key={offset} type="button" style={palette(product)} aria-label={`Show ${product.brand} ${product.name}`}
+          title={product.brand + ' · ' + product.name} onClick={e => {
+            const box = host.current!.getBoundingClientRect();
+            const thumb = e.currentTarget.getBoundingClientRect();
+            void select(current + offset + 1, `${thumb.left + thumb.width/2 - box.left}px ${thumb.top + thumb.height/2 - box.top}px`);
+          }}><img src={imagePath(product)} alt=""/></button>;
+      })}
+    </div>
+    <span className="sr-only" aria-live="polite" aria-atomic="true">
+      {slide.brand} {slide.name}. {slide.showcase.badge}. {slide.showcase.tagline}
+    </span>
+  </section>;
+}

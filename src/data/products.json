@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Saucy Tomato",
+    "file": "bumbee-saucytomato",
+    "colour": "#f3dcd3",
+    "brand": "Bumbee",
+    "shadow": "#9b2920",
+    "light": "#f79b74"
+  },
+  {
+    "name": "Creamy Onion",
+    "file": "bumbee-creamyonion",
+    "colour": "#e0e7d3",
+    "brand": "Bumbee",
+    "shadow": "#344e32",
+    "light": "#bfd894"
+  },
+  {
+    "name": "Lemon Chilli",
+    "file": "bumbee-lemonchilli",
+    "colour": "#f4e6bd",
+    "brand": "Bumbee",
+    "shadow": "#7c541a",
+    "light": "#ffdb69"
+  },
+  {
+    "name": "Classic Pink Salt",
+    "file": "classic-pink-salt-01",
+    "colour": "#f4e8c8",
+    "brand": "BanaKnows",
+    "shadow": "#874d46",
+    "light": "#f1c3b2",
+    "tastingNote": "Delicate pink salt lets the flavour of the banana come through.",
+    "flyer": "pink-salt",
+    "flavourProfile": "Delicate · Savoury · Balanced · Classic",
+    "showcase": {
+      "order": 5,
+      "badge": "Authentic Taste",
+      "tagline": "Pure simplicity. Beautifully balanced."
+    }
+  },
+  {
+    "name": "Jalapeño",
+    "file": "jalapeno-01",
+    "colour": "#d9e3ce",
+    "brand": "BanaKnows",
+    "shadow": "#254d43",
+    "light": "#92b88a",
+    "tastingNote": "Peppery jalapeño and savoury chilli warmth.",
+    "flyer": "jalapeno",
+    "flavourProfile": "Peppery · Spicy · Savoury · Adventurous",
+    "showcase": {
+      "order": 1,
+      "badge": "Product Hero",
+      "tagline": "Turn up the heat. Keep the crunch."
+    }
+  },
+  {
+    "name": "Lemon Chilli",
+    "file": "lemon-chilli-01",
+    "colour": "#e3e7cb",
+    "brand": "BanaKnows",
+    "shadow": "#566226",
+    "light": "#d4db80",
+    "tastingNote": "Bright lemon tang followed by a warm chilli finish.",
+    "flyer": "lemon-chilli",
+    "flavourProfile": "Zesty · Tangy · Spicy · Vibrant",
+    "showcase": {
+      "order": 2,
+      "badge": "Chef’s Choice",
+      "tagline": "A zesty spark. A fiery finish."
+    }
+  },
+  {
+    "name": "Peri Peri",
+    "file": "peri-peri-01",
+    "colour": "#f3dfbd",
+    "brand": "BanaKnows",
+    "shadow": "#963a19",
+    "light": "#f5ae57",
+    "tastingNote": "Fiery chilli and aromatic spices on crisp Nendran banana.",
+    "flyer": "peri-peri",
+    "flavourProfile": "Fiery · Spicy · Savoury · Bold",
+    "showcase": {
+      "order": 4,
+      "badge": "Spicy Lovers",
+      "tagline": "A fiery kick. An irresistible crunch."
+    }
+  },
+  {
+    "name": "Tangy Tomato",
+    "file": "tangy-tomato-01",
+    "colour": "#f0d7d0",
+    "brand": "BanaKnows",
+    "shadow": "#8c2432",
+    "light": "#e99181",
+    "tastingNote": "Rich, savoury tomato seasoning with a playful tang.",
+    "flyer": "tangy-tomato",
+    "flavourProfile": "Tangy · Savoury · Bold · Flavourful",
+    "showcase": {
+      "order": 3,
+      "badge": "People’s Favorite",
+      "tagline": "A little tang. A lot of character."
+    }
+  }
+]

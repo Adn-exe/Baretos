@@ -1,0 +1,67 @@
+---
+import Site from '../layouts/Site.astro';
+import PurposeHero from '../../components/PurposeHero.astro';
+import WhyChooseUsHome from '../../components/WhyChooseUsHome.astro';
+import { Hero } from '../../components/Hero';
+import { OrbitSlider } from '../../components/ui/orbit-slider';
+import { featuredProducts } from '../data/catalog';
+import '../styles/showcase.css';
+const title = 'Baretos International | BanaKnows Kerala Banana Chips';
+const description = 'Discover BanaKnows banana chips, made with Kerala-grown Nendran bananas, and explore the snack ranges of Baretos International.';
+---
+<Site {title} {description}>
+    <Hero client:load />
+  <PurposeHero id="about" headingTag="h2" showLink />
+  <section id="process" class="process" aria-labelledby="process-title">
+    <img class="process-art" src="/assets/profile/crunch-panorama.webp" width="1920" height="1080"
+      alt="" loading="lazy" decoding="async" />
+    <div class="wrap process-layout">
+      <div class="process-copy">
+        <p class="eyebrow">What we do</p>
+        <h2 id="process-title">The art of the<br/><em>perfect crunch.</em></h2>
+        <dl>
+          <div><dt>Select</dt><dd>We choose Kerala-grown Nendran bananas for their maturity and firmness.</dd></div>
+          <div><dt>Prepare &amp; season</dt><dd>Careful preparation gives each chip its crunch. Seasoning brings out the character of each flavour.</dd></div>
+          <div><dt>Pack with care</dt><dd>Hygiene guides every step, from handling the fruit to packing the finished chips.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <WhyChooseUsHome />
+  <section class="wrap discover" id="discover" aria-labelledby="discover-heading">
+    <div class="discover-head"><h2 id="discover-heading">Discover our <em>best.</em></h2></div>
+    <OrbitSlider slides={featuredProducts} client:load />
+  </section>
+</Site>
+<style>
+  .process .eyebrow,.discover-head em {color:var(--spice)}
+  .process {
+    position:relative;isolation:isolate;display:grid;align-items:center;
+    min-height:100svh;width:100%;aspect-ratio:16 / 9;background:#f5eedb;
+  }
+  .process-art {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:65% center}
+  .process-layout {padding-block:clamp(48px,5vw,94px)}
+  .process-copy {width:min(43%,580px);color:var(--forest)}
+  .process-copy h2 {font-size:clamp(54px,5.8vw,104px);line-height:.98;margin:16px 0 28px;color:inherit}
+  .process dl {margin:0}
+  .process dl div {display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:14px;padding-block:14px;border-top:1px solid #32523e40}
+  .process dt {font-weight:650;color:var(--forest)}
+  .process dd {margin:0;font-size:clamp(14px,1.15vw,18px);line-height:1.5;color:#304136}
+  @media(max-aspect-ratio:6/5) {
+    .process {aspect-ratio:auto;align-items:end}
+    .process-art {height:100%;object-fit:cover;object-position:80% top}
+    .process::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 0%,#f5eedbd1 33%,#f5eedbf7 49%,#f5eedb 90%)}
+    .process-layout {padding-block:clamp(220px,37svh,510px) 36px}
+    .process-copy {width:min(100%,570px)}
+    .process-copy h2 {font-size:clamp(48px,8vw,70px);margin:10px 0 20px}
+    .process dl div {padding-block:11px}
+  }
+  dl {margin:20px 0 0}
+  dt {color:var(--leaf);font-weight:650}
+  dd {margin:4px 0 14px}
+  .discover {display:flex;flex-direction:column;justify-content:center;min-height:100svh;margin-block:0;padding-block:clamp(22px,3vw,48px);gap:20px}
+  .discover-head {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .discover-head h2 {font-size:clamp(50px,5.8vw,92px);line-height:1.02}
+  .discover :global(.showcase) {height:calc(100svh - clamp(145px,13vw,205px))}
+  @media(max-width:700px){.discover-head h2{font-size:clamp(40px,10vw,52px)}}
+</style>

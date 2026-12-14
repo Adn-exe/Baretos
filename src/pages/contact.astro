@@ -1,0 +1,522 @@
+---
+import Site from '../layouts/Site.astro';
+---
+
+<Site
+  title="Contact & Partnerships | Baretos International"
+  description="Partner with Baretos International Pvt Ltd. Reach our sales team for retail, distribution, and export enquiries for BanaKnows, Bumbee, and Puffbee."
+>
+  <section class="contact-page wrap" aria-labelledby="contact-page-title">
+    <div class="contact-layout">
+      <!-- Left: Direct Contact Details & Brand Info -->
+      <div class="contact-info">
+        <p class="eyebrow">Retail · Distribution · Export</p>
+        <h1 id="contact-page-title">Partner with <em>Baretos.</em></h1>
+        <p class="contact-lead">
+          We welcome enquiries from retailers, distributors and importers interested in bringing <strong>BanaKnows</strong>, <strong>Bumbee</strong> and <strong>Puffbee</strong> to new markets.
+        </p>
+
+        <div class="info-cards">
+          <a class="info-card" href="mailto:sales@baretos.in">
+            <span class="info-label">Sales &amp; Partnerships</span>
+            <strong>sales@baretos.in</strong>
+          </a>
+          <a class="info-card" href="tel:+918138950110">
+            <span class="info-label">Phone / WhatsApp</span>
+            <strong>+91 8138 950 110</strong>
+          </a>
+          <div class="info-card info-card--address">
+            <span class="info-label">Headquarters</span>
+            <strong>Baretos International Pvt Ltd</strong>
+            <p>KINFRA Plot, Nadukani, Pallivayal PO,<br />Taliparamba, Kannur, Kerala, India – 670142</p>
+          </div>
+        </div>
+
+        <div class="social-strip">
+          <span>Follow us @baretos_international</span>
+          <div class="social-pills">
+            <a href="https://www.instagram.com/baretos_international" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.facebook.com/baretos_international" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a href="https://www.youtube.com/@baretos_international" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Custom Partnership Enquiry Form -->
+      <div class="form-panel">
+        <h2 id="enquiry-form-title">Send us an <em>enquiry.</em></h2>
+        <p class="form-sub">Fill in your details below and our team will get back to you promptly.</p>
+
+        <form id="partner-form" aria-labelledby="enquiry-form-title" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="full-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="full-name"
+                name="name"
+                autocomplete="name"
+                enterkeyhint="next"
+                required
+                data-error="name-error"
+              />
+              <span class="field-error" id="name-error">Please enter your full name.</span>
+            </div>
+
+            <div class="field">
+              <label for="company">Company / Store</label>
+              <input
+                type="text"
+                id="company"
+                name="organization"
+                autocomplete="organization"
+                enterkeyhint="next"
+              />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                required
+                data-error="email-error"
+              />
+              <span class="field-error" id="email-error">Please enter a valid email address.</span>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                enterkeyhint="next"
+              />
+            </div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>Enquiry type</legend>
+            <div class="choice-pills">
+              <label class="choice-pill">
+                <input type="radio" name="enquiryType" value="Retail & Supermarkets" checked />
+                <span>Retail &amp; Supermarkets</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="enquiryType" value="Distribution & Wholesale" />
+                <span>Distribution</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="enquiryType" value="Export & Import" />
+                <span>Export &amp; Import</span>
+              </label>
+              <label class="choice-pill">
+                <input type="radio" name="enquiryType" value="General Enquiry" />
+                <span>General</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Brands of interest</legend>
+            <div class="choice-pills">
+              <label class="choice-pill">
+                <input type="checkbox" name="brands" value="BanaKnows" checked />
+                <span>BanaKnows</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="brands" value="Bumbee" />
+                <span>Bumbee</span>
+              </label>
+              <label class="choice-pill">
+                <input type="checkbox" name="brands" value="Puffbee" />
+                <span>Puffbee</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              required
+              data-error="message-error"
+            ></textarea>
+            <span class="field-error" id="message-error">Please tell us a little about your enquiry.</span>
+          </div>
+
+          <button class="submit-btn" type="submit">
+            <span>Send enquiry</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
+            <strong>Thank you for reaching out.</strong>
+            <p>Your email client should open with your enquiry pre-filled for <code>sales@baretos.in</code>. You can also reach us directly at <a href="tel:+918138950110">+91 8138 950 110</a>.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</Site>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#partner-form');
+  const statusBox = document.querySelector<HTMLElement>('#form-status');
+
+  if (form) {
+    const controls = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+
+    const linkError = (el: HTMLElement, shown: boolean) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter(id => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const syncField = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const invalid = el.matches(':user-invalid') || (el.dataset.touched === 'true' && !el.checkValidity());
+      el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+      linkError(el, invalid);
+    };
+
+    controls.forEach(el => {
+      el.setAttribute('aria-invalid', 'false');
+      el.addEventListener('blur', () => {
+        el.dataset.touched = 'true';
+        syncField(el);
+      });
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') syncField(el);
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+
+      controls.forEach(el => {
+        el.dataset.touched = 'true';
+        syncField(el);
+        if (!el.checkValidity() && !firstInvalid) firstInvalid = el;
+      });
+
+      if (firstInvalid) {
+        (firstInvalid as HTMLElement).focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const org = String(data.get('organization') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const phone = String(data.get('tel') || '').trim();
+      const enquiryType = String(data.get('enquiryType') || 'General Enquiry');
+      const brands = data.getAll('brands').map(String).join(', ') || 'Not specified';
+      const message = String(data.get('message') || '').trim();
+
+      const subject = encodeURIComponent(`[${enquiryType}] Partnership Enquiry from ${name}${org ? ` (${org})` : ''}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nCompany / Store: ${org || 'N/A'}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nEnquiry Type: ${enquiryType}\nBrands of Interest: ${brands}\n\nMessage:\n${message}`
+      );
+
+      if (statusBox) statusBox.hidden = false;
+      window.location.href = `mailto:sales@baretos.in?subject=${subject}&body=${body}`;
+    });
+  }
+</script>
+
+<style>
+  .contact-page {
+    padding-block: clamp(36px, 5vw, 72px) var(--section-space);
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .contact-info .eyebrow { color: var(--leaf); }
+  .contact-info h1 {
+    color: var(--leaf);
+    font-size: clamp(48px, 5.6vw, 88px);
+    line-height: 0.98;
+    margin: 16px 0 18px;
+  }
+  .contact-info h1 em { color: var(--leaf); }
+  .contact-lead {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.68;
+    max-width: 46ch;
+  }
+
+  .info-cards {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px 8px 22px 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  a.info-card:hover {
+    border-color: var(--leaf);
+    transform: translateY(-2px);
+  }
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--leaf);
+  }
+  .info-card strong {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .info-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .social-strip {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .social-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .social-pills a {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--leaf);
+    background: #fff;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .social-pills a:hover {
+    background: var(--leaf);
+    color: var(--cream);
+    border-color: var(--leaf);
+  }
+
+  /* Form Panel */
+  .form-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 36px 12px 36px 12px;
+    padding: clamp(26px, 4vw, 48px);
+    box-shadow: 0 18px 42px #19251c0d;
+  }
+  .form-panel h2 {
+    font-size: clamp(34px, 3.4vw, 48px);
+    color: var(--leaf);
+    margin: 0 0 8px;
+  }
+  .form-sub {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin-bottom: 26px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .req { color: var(--spice); }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px 4px 12px 4px;
+    background: var(--cream);
+    color: var(--ink);
+    font: 400 15px/1.4 var(--body);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px #00693824;
+  }
+  .field input[aria-invalid="true"],
+  .field textarea[aria-invalid="true"] {
+    border-color: var(--spice);
+  }
+  .field-error {
+    display: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--spice);
+  }
+  .field input[aria-invalid="true"] + .field-error,
+  .field textarea[aria-invalid="true"] + .field-error {
+    display: block;
+  }
+
+  .choice-group {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .choice-group legend {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .choice-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .choice-pill {
+    position: relative;
+    cursor: pointer;
+  }
+  .choice-pill input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .choice-pill span {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--muted);
+    background: var(--cream);
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+  .choice-pill input:checked + span {
+    background: var(--leaf);
+    color: var(--cream);
+    border-color: var(--leaf);
+  }
+  .choice-pill input:focus-visible + span {
+    outline: 2px solid var(--leaf);
+    outline-offset: 2px;
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 30px;
+    border: 0;
+    border-radius: 28px 10px 28px 10px;
+    background: var(--leaf);
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 650;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .submit-btn:hover {
+    background: #004b28;
+    transform: translateY(-1px);
+  }
+  .submit-btn .arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .form-status {
+    padding: 16px 20px;
+    border-radius: 18px 6px 18px 6px;
+    background: var(--sage);
+    border: 1px solid var(--leaf);
+    color: var(--forest);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .form-status p { margin-top: 4px; }
+  .form-status a {
+    font-weight: 650;
+    color: var(--leaf);
+  }
+
+  @media (max-width: 920px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 580px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .info-card,
+    .submit-btn {
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    a.info-card:hover,
+    .submit-btn:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+interface Props {
+  id?: string;
+  headingTag?: 'h1' | 'h2';
+  showLink?: boolean;
+}
+const { id, headingTag = 'h1', showLink = false } = Astro.props;
+const Heading = headingTag;
+const titleId = id ? `${id}-title` : 'purpose-hero-title';
+---
+
+<section class="purpose-band" id={id} aria-labelledby={titleId}>
+  <div class="wrap purpose-hero">
+    <div class="purpose-content">
+      <p class="eyebrow">Baretos International Pvt Ltd · Est. 2025 · Kerala, India</p>
+      <Heading id={titleId}>Building food brands <em>with purpose.</em></Heading>
+      <p class="lead">
+        Founded in 2025, Baretos International Pvt Ltd is an emerging Indian food company built on the conviction that profitability and integrity can coexist.
+      </p>
+      <p>
+        Our business model connects every vital stage of the food value chain—from direct agricultural sourcing and hygienic manufacturing to quality-conscious distribution and in-house digital marketing. With a growing portfolio comprising <strong>BanaKnows</strong>, <strong>Bumbee</strong> and <strong>Puffbee</strong>, we are building a diversified food-brand ecosystem designed for sustainable long-term growth.
+      </p>
+      {showLink && (
+        <a class="purpose-link" href="/about/">
+          <span>Learn more</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+
+    <div class="purpose-visual">
+      <div class="profile-frame">
+        <img
+          src="/assets/profile/cover.webp"
+          alt="BanaKnows by Baretos International company profile cover"
+          width="800"
+          height="1131"
+          loading={headingTag === 'h1' ? 'eager' : 'lazy'}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .purpose-band {
+    background: var(--cream);
+  }
+  .purpose-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: clamp(32px, 5vw, 80px);
+    align-items: center;
+    padding-block: clamp(36px, 5vw, 76px) var(--section-space);
+  }
+  .purpose-content .eyebrow { color: var(--leaf); }
+  .purpose-content h1,
+  .purpose-content h2 {
+    color: var(--leaf);
+    font-size: clamp(48px, 6vw, 94px);
+    line-height: 0.98;
+    margin: 18px 0 22px;
+  }
+  .purpose-content em { color: var(--leaf); }
+  .lead {
+    font-size: clamp(18px, 1.45vw, 22px);
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 52ch;
+  }
+  .purpose-content p:not(.eyebrow):not(.lead) {
+    margin-top: 16px;
+    max-width: 58ch;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+  .purpose-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 12px 24px;
+    border: 1.5px solid var(--leaf);
+    border-radius: 999px;
+    color: var(--leaf);
+    font-size: 14px;
+    font-weight: 650;
+    transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+  }
+  .purpose-link:hover,
+  .purpose-link:focus-visible {
+    background: var(--leaf);
+    color: var(--cream);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+
+  .purpose-visual {
+    display: flex;
+    justify-content: center;
+  }
+  .profile-frame {
+    width: min(100%, 400px);
+    padding: 14px;
+    background: var(--yellow);
+    border-radius: 44px 14px 44px 14px;
+    box-shadow: 0 24px 48px #19251c1a;
+    transform: rotate(2deg);
+    transition: transform 0.4s ease;
+  }
+  .profile-frame:hover { transform: rotate(0deg); }
+  .profile-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 32px 10px 32px 10px;
+  }
+
+  @media (max-width: 820px) {
+    .purpose-hero {
+      grid-template-columns: 1fr;
+    }
+    .profile-frame {
+      width: min(82%, 340px);
+      transform: rotate(0deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .profile-frame {
+      transition: none;
+    }
+  }
+</style>

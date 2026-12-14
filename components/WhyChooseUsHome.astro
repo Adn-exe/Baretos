@@ -1,0 +1,215 @@
+---
+import { crunchReasons } from '../src/data/crunchReasons';
+---
+
+<section class="why-home" id="why-choose-us" aria-labelledby="why-home-title">
+  <div class="wrap why-stack">
+    <div class="why-top">
+      <div class="why-intro">
+        <p class="why-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Why choose us
+        </p>
+        <h2 id="why-home-title">
+          Direct Origin Quality<br />
+          <span>You Can Taste.</span>
+        </h2>
+        <p class="why-lead">
+          From direct relationships with Kerala’s Nendran banana growers to hygienic processing and vibrant packaging, we deliver consistent crunch and authentic flavour for consumers and retail partners alike.
+        </p>
+        <a class="why-cta" href="/about/#beyond-crunch">
+          <span>Explore our standards</span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </a>
+      </div>
+
+      <div class="why-photo">
+        <img
+          src="/assets/kerala-plantation.jpg"
+          alt="Sunlit Nendran banana plantation in Kerala with coconut palms in the morning mist"
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </div>
+
+    <div class="reasons-grid">
+      {crunchReasons.map(reason => (
+        <article class="reason-box">
+          <div class="box-icon" aria-hidden="true">
+            <img src={`/assets/reasons/${reason.icon}.png`} width="24" height="24" alt="" loading="lazy" />
+          </div>
+          <h3>{reason.title}</h3>
+          <p>{reason.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-home {
+    background: var(--cream);
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(84px, 9svh, 112px) clamp(40px, 5svh, 64px);
+    border-top: 1px solid var(--line);
+  }
+  .why-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 4.5svh, 52px);
+  }
+  .why-top {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: clamp(28px, 4.5vw, 68px);
+    align-items: center;
+  }
+  .why-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 650 11px/1.4 var(--body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 12px;
+  }
+  .why-eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--leaf);
+  }
+  .why-intro h2 {
+    color: var(--ink);
+    font-size: clamp(36px, 3.6vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .why-intro h2 span {
+    color: var(--muted);
+    font-style: italic;
+  }
+  .why-lead {
+    margin-top: 14px;
+    max-width: 44ch;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .why-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: var(--leaf);
+    color: var(--cream);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .why-cta:hover {
+    background: #004b28;
+    transform: translateY(-1px);
+  }
+
+  .why-photo {
+    overflow: hidden;
+    border-radius: 16px;
+    aspect-ratio: 16 / 8.5;
+    max-height: 300px;
+    width: 100%;
+    background: var(--sage);
+  }
+  .why-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 3 columns x 2 rows matching sketch */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: clamp(24px, 3.2svh, 36px) clamp(24px, 3.5vw, 48px);
+    padding-top: clamp(24px, 3svh, 36px);
+    border-top: 1px solid var(--line);
+  }
+  .reason-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(100%, 34ch);
+  }
+  .box-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--leaf);
+    margin-bottom: 12px;
+  }
+  .box-icon img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .reason-box h3 {
+    font-family: var(--body);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 5px;
+  }
+  .reason-box p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  @media (max-width: 900px) {
+    .why-home {
+      min-height: auto;
+      padding-block: var(--section-space);
+    }
+    .why-top {
+      grid-template-columns: 1fr;
+    }
+    .reasons-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .reasons-grid {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 22px;
+    }
+    .reason-box {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .why-cta {
+      transition: background 0.2s ease;
+    }
+    .why-cta:hover {
+      transform: none;
+    }
+  }
+</style>

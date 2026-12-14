@@ -1,0 +1,308 @@
+---
+import Site from '../layouts/Site.astro';
+import { products, ranges, rangeAnchor, packImage } from '../data/catalog';
+const title = 'All products | Baretos';
+const description = 'Explore every Baretos flavour, from Saucy Tomato Bumbee snacks to Classic Pink Salt BanaKnows banana chips.';
+const rangeLogos: Record<string, string> = {
+  BanaKnows: '/assets/brands/banaknows-logo.png',
+  Bumbee: '/assets/brands/bumbee-logo.png'
+};
+const orderedRanges = [...ranges].sort((a, b) => (a === 'BanaKnows' ? -1 : b === 'BanaKnows' ? 1 : 0));
+const rangeNotes: Record<string, string> = {
+  BanaKnows: 'Made with Kerala-grown Nendran bananas and hygienically packed. Zero palm oil, zero trans fat and zero cholesterol.',
+  Bumbee: 'Bold, crunchy contemporary snacks crafted by Baretos International for everyday snacking.'
+};
+const backLineup = [
+  { file: 'bumbee-saucytomato', label: 'Bumbee Saucy Tomato' },
+  { file: 'bumbee-creamyonion', label: 'Bumbee Creamy Onion' },
+  { file: 'bumbee-lemonchilli', label: 'Bumbee Lemon Chilli' }
+];
+const frontLineup = [
+  { file: 'classic-pink-salt-01', label: 'BanaKnows Classic Pink Salt' },
+  { file: 'jalapeno-01', label: 'BanaKnows Jalapeño' },
+  { file: 'lemon-chilli-01', label: 'BanaKnows Lemon Chilli', center: true },
+  { file: 'peri-peri-01', label: 'BanaKnows Peri-Peri' },
+  { file: 'tangy-tomato-01', label: 'BanaKnows Tangy Tomato' }
+];
+---
+<Site {title} {description}>
+  <div class="product-page">
+    <section class="catalog-banner" aria-labelledby="catalog-title">
+      <img class="catalog-bg" src="/assets/profile/crunch-panorama.webp" alt="" width="1920" height="1080" loading="eager" />
+      <div class="wrap catalog-intro">
+        <div class="catalog-copy">
+          <p class="eyebrow">The Baretos collection</p>
+          <h1 id="catalog-title">Pick your <em>crunch.</em></h1>
+          <p class="catalog-lead">Explore Bumbee snacks and the five flavours of BanaKnows Kerala banana chips—crafted with selected Nendran bananas, zero palm oil, and zero trans fat.</p>
+          <search class="product-search-wrap">
+            <form class="product-search" id="product-search-form" role="search">
+              <label class="sr-only" for="product-search">Search flavours or brands</label>
+              <input
+                type="search"
+                id="product-search"
+                name="q"
+                placeholder="Search flavours, e.g. Jalapeño, Peri-Peri, Bumbee…"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+              <button class="search-btn" type="submit" aria-label="Search products">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <span>Search</span>
+              </button>
+            </form>
+          </search>
+        </div>
+
+        <div class="catalog-visual">
+          <div class="catalog-lineup" role="group" aria-label="All Baretos products — select any pack to jump to its details">
+            <div class="lineup-row lineup-back">
+              {backLineup.map(item => (
+                <a class="lineup-link" href={`#product-${item.file}`} aria-label={`Jump to ${item.label}`} title={item.label}>
+                  <img src={`/assets/${item.file}.webp`} alt={item.label} loading="eager" />
+                </a>
+              ))}
+            </div>
+            <div class="lineup-row lineup-front">
+              {frontLineup.map(item => (
+                <a class:list={['lineup-link', { 'center-pack': item.center }]} href={`#product-${item.file}`} aria-label={`Jump to ${item.label}`} title={item.label}>
+                  <img src={`/assets/${item.file}.webp`} alt={item.label} loading="eager" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      {orderedRanges.map(range => {
+        const items = products.filter(product => product.brand === range);
+        const anchor = rangeAnchor(range);
+        const logo = rangeLogos[range];
+        return <section id={anchor} class="product-range" aria-labelledby={anchor + '-title'}>
+          <div class="range-heading">
+            <h2 id={anchor + '-title'}>
+              {logo ? <img class="range-logo" src={logo} alt={range} loading="lazy" /> : range}
+            </h2>
+            {rangeNotes[range] && <p class="range-note">{rangeNotes[range]}</p>}
+          </div>
+          <div class="product-grid">
+            {items.map(product =>
+              <article
+                class="product-card"
+                id={`product-${product.file}`}
+                data-search={`${product.brand} ${product.name} ${product.tastingNote ?? ''} ${product.flavourProfile ?? ''}`.toLowerCase()}
+              >
+                <div class="product-stage" style={{backgroundColor: product.colour}}>
+                  <img class="ingredient-photo" src={'/assets/scenes/' + product.file + '.webp'} alt="" loading="lazy" />
+                  <img class="packet" src={packImage(product)} alt={product.brand + ' ' + product.name + ' pack'} loading="lazy" />
+                </div>
+                <div class="product-caption">
+                  <h3>{product.name}</h3>
+                  {product.flyer && <>
+                    <p>{product.tastingNote}</p>
+                    <p class="flavour-profile">{product.flavourProfile}</p>
+                  </>}
+                </div>
+              </article>
+            )}
+          </div>
+        </section>;
+      })}
+      <div class="search-empty" id="search-empty" hidden>
+        <p>No snacks matched your search.</p>
+        <button type="button" class="reset-search" id="reset-search">Show all products</button>
+      </div>
+    </div>
+  </div>
+</Site>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#product-search-form');
+  const input = document.querySelector<HTMLInputElement>('#product-search');
+  const emptyState = document.querySelector<HTMLElement>('#search-empty');
+  const resetBtn = document.querySelector<HTMLButtonElement>('#reset-search');
+  const ranges = Array.from(document.querySelectorAll<HTMLElement>('.product-range'));
+
+  function filterProducts(rawQuery: string) {
+    const query = rawQuery.trim().toLowerCase();
+    let totalVisible = 0;
+
+    ranges.forEach(section => {
+      const cards = Array.from(section.querySelectorAll<HTMLElement>('.product-card'));
+      let sectionVisible = 0;
+
+      cards.forEach(card => {
+        const text = card.dataset.search || '';
+        const match = !query || text.includes(query);
+        card.hidden = !match;
+        if (match) sectionVisible++;
+      });
+
+      section.hidden = sectionVisible === 0;
+      totalVisible += sectionVisible;
+    });
+
+    if (emptyState) emptyState.hidden = totalVisible > 0;
+  }
+
+  if (form && input) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      filterProducts(input.value);
+      const firstMatch = document.querySelector<HTMLElement>('.product-range:not([hidden])');
+      if (input.value.trim() && firstMatch) {
+        firstMatch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    input.addEventListener('input', () => filterProducts(input.value));
+  }
+
+  if (resetBtn && input) {
+    resetBtn.addEventListener('click', () => {
+      input.value = '';
+      filterProducts('');
+      input.focus();
+    });
+  }
+</script>
+
+<style>
+  .product-page {padding-bottom:var(--section-space);background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 28%,var(--sage) 100%)}
+  .catalog-banner {
+    position:relative;isolation:isolate;overflow:hidden;
+    padding-block:clamp(24px,3vw,44px) clamp(28px,3.5vw,48px);
+  }
+  .catalog-bg {
+    position:absolute;inset:0;z-index:-2;
+    width:100%;height:100%;object-fit:cover;object-position:65% center;
+    opacity:.36;pointer-events:none;
+  }
+  .catalog-banner::after {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(to bottom,var(--cream) 0%,transparent 18%,transparent 62%,var(--cream) 100%),
+      linear-gradient(to right,var(--cream) 14%,rgba(252,248,238,.78) 46%,rgba(252,248,238,.22) 100%);
+  }
+  .catalog-intro {display:grid;grid-template-columns:1.05fr 0.95fr;align-items:center;gap:clamp(24px,4vw,56px)}
+  .catalog-copy .eyebrow {color:var(--leaf)}
+  .catalog-intro h1 {color:var(--leaf);font-size:clamp(46px,5vw,76px);line-height:.98;margin:10px 0 14px}
+  .catalog-intro em {color:inherit}
+  .catalog-lead {max-width:46ch;color:var(--muted);font-size:clamp(15px,1.15vw,18px);line-height:1.58}
+  .product-search-wrap {display:block;margin-top:22px;max-width:500px}
+  .product-search {
+    display:flex;align-items:center;gap:8px;
+    padding:6px 6px 6px 18px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:999px;
+    box-shadow:0 10px 26px #19251c0f;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .product-search:focus-within {
+    border-color:var(--leaf);
+    box-shadow:0 12px 28px #0069381c;
+  }
+  .product-search input {
+    flex:1;min-width:0;border:0;background:transparent;
+    font:400 14.5px/1.4 var(--body);color:var(--ink);
+    padding-block:8px;
+  }
+  .product-search input::placeholder {color:var(--muted);opacity:.78}
+  .product-search input:focus {outline:none}
+  .search-btn {
+    display:inline-flex;align-items:center;gap:8px;flex:none;
+    padding:10px 18px;border:0;border-radius:999px;
+    background:var(--leaf);color:var(--cream);
+    font-size:13.5px;font-weight:650;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .search-btn svg {width:15px;height:15px}
+  .search-btn:hover {background:#004b28;transform:translateY(-1px)}
+  .search-empty {
+    text-align:center;padding:48px 20px;color:var(--muted);
+  }
+  .search-empty p {font-size:16px;margin-bottom:14px}
+  .reset-search {
+    padding:11px 22px;border-radius:999px;border:1.5px solid var(--leaf);
+    background:transparent;color:var(--leaf);font-size:14px;font-weight:650;
+    transition:background .2s ease, color .2s ease;
+  }
+  .reset-search:hover {background:var(--leaf);color:var(--cream)}
+  .product-card[hidden],.product-range[hidden] {display:none}
+
+  .catalog-visual {position:relative;display:flex;justify-content:center;align-items:center}
+  .catalog-lineup {
+    position:relative;width:min(100%,520px);padding:14px 12px 18px;
+  }
+  .lineup-row {display:flex;justify-content:center;align-items:flex-end}
+  .lineup-link {
+    display:block;flex:none;
+    transition:transform .28s cubic-bezier(.22,1,.36,1);
+  }
+  .lineup-link img {display:block;width:100%;height:auto;object-fit:contain}
+  .lineup-back {margin-bottom:-44px;gap:4px}
+  .lineup-back .lineup-link {
+    width:clamp(68px,8.5vw,106px);
+    filter:drop-shadow(0 10px 14px #28140844);
+  }
+  .lineup-back .lineup-link:nth-child(1) {transform:rotate(-8deg) translateY(8px)}
+  .lineup-back .lineup-link:nth-child(2) {transform:translateY(-4px);z-index:1}
+  .lineup-back .lineup-link:nth-child(3) {transform:rotate(8deg) translateY(8px)}
+  .lineup-front {position:relative;z-index:2}
+  .lineup-front .lineup-link {
+    width:clamp(64px,8vw,102px);
+    margin-inline:-10px;
+    filter:drop-shadow(0 14px 18px #200f0655);
+  }
+  .lineup-front .lineup-link:nth-child(1) {transform:rotate(-10deg) translateY(8px)}
+  .lineup-front .lineup-link:nth-child(2) {transform:rotate(-5deg) translateY(3px);z-index:1}
+  .lineup-front .lineup-link.center-pack {width:clamp(74px,9.2vw,116px);z-index:3;transform:translateY(-4px)}
+  .lineup-front .lineup-link:nth-child(4) {transform:rotate(5deg) translateY(3px);z-index:2}
+  .lineup-front .lineup-link:nth-child(5) {transform:rotate(10deg) translateY(8px)}
+  .lineup-row .lineup-link:hover,
+  .lineup-row .lineup-link:focus-visible {transform:translateY(-10px) scale(1.08);z-index:5}
+  .product-range {border-top:1px solid var(--line);scroll-margin-top:96px}
+  .product-range + .product-range {margin-top:var(--section-space)}
+  .range-heading {
+    display:grid;grid-template-columns:auto 1fr;align-items:center;
+    gap:clamp(20px,3.5vw,48px);padding:clamp(28px,3.5vw,44px) 0 clamp(22px,2.8vw,32px);
+  }
+  .range-heading h2 {font-size:clamp(36px,3.4vw,56px);margin:0}
+  .range-logo {display:block;height:clamp(92px,10.5vw,148px);width:auto;object-fit:contain}
+  .product-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
+  .range-note {justify-self:end;text-align:right;max-width:48ch;margin:0;font-size:clamp(15px,1.15vw,17.5px);line-height:1.62;color:var(--ink)}
+  .product-caption .flavour-profile {font-size:13px;color:var(--leaf);font-weight:600}
+  .product-card {display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--cream);border:1px solid var(--line);scroll-margin-top:108px}
+  .product-stage {position:relative;aspect-ratio:1.25;overflow:hidden}
+  .ingredient-photo,.packet {position:absolute;display:block}
+  .ingredient-photo {inset:0;width:100%;height:100%;object-fit:cover}
+  .packet {width:72%;height:80%;top:9%;left:14%;object-fit:contain;transform:rotate(-4deg);filter:drop-shadow(2px 3px 2px #29120b55) drop-shadow(6px 10px 5px #29120b44)}
+  .product-caption {display:flex;flex-direction:column;flex:1;padding:clamp(16px,1.8vw,26px)}
+  .catalog-intro h1 em {color:var(--spice)}
+  .product-caption h3 {font-size:clamp(30px,2.6vw,44px);color:var(--leaf);line-height:1.1}
+  .product-caption p {margin-top:7px;font-size:15px;line-height:1.5;color:var(--muted)}
+  @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    .packet {transition:transform .42s cubic-bezier(.2,.7,.25,1)}
+    .product-card:hover .packet {transform:translateY(-3px) rotate(-1deg) scale(1.06)}
+  }
+  @media(max-width:860px) {
+    .catalog-intro {grid-template-columns:1fr;gap:28px}
+    .catalog-visual {flex-direction:column}
+  }
+  @media(max-width:760px) {
+    .range-heading {grid-template-columns:1fr;gap:16px}
+    .range-note {justify-self:start;text-align:left}
+    .product-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:520px) {
+    .product-grid {grid-template-columns:1fr}
+  }
+</style>

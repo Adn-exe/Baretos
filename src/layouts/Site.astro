@@ -1,0 +1,305 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/dm-sans/standard.css';
+import 'lenis/dist/lenis.css';
+import '../styles/site.css';
+import Contact from '../../components/Contact.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { ranges, rangeAnchor } from '../data/catalog';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#006938" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="/assets/baretos.png" />
+  <title>{title}</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <SiteHeader />
+  <main id="main"><slot /></main>
+  <Contact />
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand-lockup" href="/" aria-label="Baretos International home">
+          <img class="footer-logo" src="/assets/baretos.png" alt="Baretos International" width="116" height="51" />
+        </a>
+        <p class="brand-desc">
+          From the fertile lands of Kerala to tables across the world — crafting authentic snacks with quality, integrity and heritage.
+        </p>
+        <div class="social-links" aria-label="Social media @baretos_international">
+          <a href="https://www.instagram.com/baretos_international" target="_blank" rel="noopener noreferrer" aria-label="Baretos on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/baretos_international" target="_blank" rel="noopener noreferrer" aria-label="Baretos on Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="https://www.youtube.com/@baretos_international" target="_blank" rel="noopener noreferrer" aria-label="Baretos on YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Navigate">
+        <p class="footer-heading">Navigate</p>
+        <ul>
+          <li><a href="/" aria-current={currentPath === '' ? 'page' : undefined}>Home</a></li>
+          <li><a href="/about/" aria-current={currentPath === '/about' ? 'page' : undefined}>About Us</a></li>
+          <li><a href="/#ranges">Our Ranges</a></li>
+          <li><a href="/#discover">Discover</a></li>
+          <li><a href="/#questions">FAQs</a></li>
+          <li><a href="/contact/" aria-current={currentPath === '/contact' ? 'page' : undefined}>Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Products">
+        <p class="footer-heading">Products</p>
+        <ul>
+          {ranges.map(range => (
+            <li><a href={`/products/#${rangeAnchor(range)}`}>{range}</a></li>
+          ))}
+          <li><a href="/products/" aria-current={currentPath === '/products' ? 'page' : undefined}>All Products</a></li>
+          <li><a href="/assets/profile/baretos-profile.pdf" target="_blank" rel="noopener noreferrer">Company Profile</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <p class="footer-heading">Contact</p>
+        <address class="footer-address">
+          <p class="company-name">Baretos International Pvt Ltd</p>
+          <p>KINFRA Plot, Nadukani, Pallivayal PO,<br />Taliparamba, Kannur, Kerala, India – 670142</p>
+          <p class="contact-links">
+            <a href="mailto:sales@baretos.in">sales@baretos.in</a>
+            <a href="tel:+918138950110">+91 8138 950 110</a>
+            <a href="https://www.baretos.in" target="_blank" rel="noopener noreferrer">www.baretos.in</a>
+          </p>
+        </address>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© 2026 Baretos International Pvt Ltd. All rights reserved.</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    import Lenis from 'lenis';
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lenis: Lenis | null = null;
+
+    function initLenis() {
+      if (motionQuery.matches || lenis) return;
+      lenis = new Lenis({
+        autoRaf: true,
+        lerp: 0.13,
+        smoothWheel: true,
+        wheelMultiplier: 1
+      });
+    }
+
+    function destroyLenis() {
+      if (!lenis) return;
+      lenis.destroy();
+      lenis = null;
+    }
+
+    initLenis();
+
+    motionQuery.addEventListener('change', event => {
+      if (event.matches) destroyLenis();
+      else initLenis();
+    });
+
+    document.addEventListener('click', event => {
+      if (!lenis || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!link) return;
+
+      const url = new URL(link.href, window.location.href);
+      if (url.pathname !== window.location.pathname || !url.hash) return;
+
+      if (url.hash === '#top') {
+        event.preventDefault();
+        lenis.scrollTo(0);
+        return;
+      }
+
+      const target = document.getElementById(url.hash.slice(1));
+      if (target) {
+        event.preventDefault();
+        lenis.scrollTo(target);
+      }
+    });
+  </script>
+</body>
+</html>
+
+<style>
+  .site-footer {
+    background: var(--leaf);
+    color: #d6e8da;
+    padding-block: clamp(52px, 6.5vw, 88px) 28px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+  }
+  .brand-lockup:hover { text-decoration: none; }
+  .footer-logo {
+    display: block;
+    width: 104px;
+    height: auto;
+    object-fit: contain;
+  }
+  .brand-desc {
+    margin-top: 20px;
+    max-width: 31ch;
+    font-size: 14px;
+    line-height: 1.68;
+    color: #d6e8da;
+  }
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .social-links a {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid #ffffff38;
+    color: var(--cream);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .social-links a:hover {
+    border-color: var(--yellow);
+    color: var(--yellow);
+    background: #ffffff12;
+    text-decoration: none;
+  }
+  .social-links svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .footer-heading {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 18px;
+  }
+  .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-col a {
+    display: inline-block;
+    padding-block: 2px;
+    font-size: 14px;
+    color: #d6e8da;
+    transition: color 0.2s ease;
+  }
+  .footer-col a:hover {
+    color: var(--yellow);
+    text-decoration: none;
+  }
+  .footer-address {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #d6e8da;
+  }
+  .footer-address .company-name {
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 22px;
+    border-top: 1px solid #ffffff24;
+    font-size: 13px;
+    color: #b7d3be;
+  }
+  .back-top {
+    color: var(--cream);
+    font-size: 13px;
+    font-weight: 500;
+    padding-block: 4px;
+  }
+  .back-top:hover {
+    color: var(--yellow);
+    text-decoration: none;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 580px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

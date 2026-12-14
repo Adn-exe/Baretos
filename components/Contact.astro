@@ -1,0 +1,107 @@
+<section class="contact-cta" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-cta-inner">
+    <h2 id="contact-title">Let’s bring authentic flavours<br />of Kerala to your market.</h2>
+    <div class="cta-group">
+      <a class="pill-btn pill-primary" href="/contact/">
+        <span>Get in touch</span>
+        <span class="btn-icon" aria-hidden="true">→</span>
+      </a>
+      <a class="pill-btn pill-outline" href="mailto:sales@baretos.in">
+        <span>Email us</span>
+        <svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    padding-block: clamp(32px, 4vw, 54px);
+  }
+  .contact-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 48px);
+  }
+  h2 {
+    color: var(--ink);
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    max-width: 26ch;
+    margin: 0;
+  }
+  .cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .pill-primary {
+    background: var(--leaf);
+    color: var(--cream);
+    border: 1px solid var(--leaf);
+  }
+  .pill-primary:hover {
+    background: #004b28;
+    border-color: #004b28;
+    transform: translateY(-1px);
+  }
+  .pill-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .pill-outline:hover {
+    background: var(--ink);
+    color: var(--cream);
+    transform: translateY(-1px);
+  }
+  .btn-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+  .mail-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 860px) {
+    .contact-cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    h2 br {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill-btn {
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .pill-btn:hover {
+      transform: none;
+    }
+  }
+</style>
