@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties } from 'react';
 
 import { packImage as imagePath, type FeaturedProduct as Product } from '@/src/data/catalog';
+import { ArrowUpRightIcon } from './icons';
 
 const palette = (slide: Product) => ({'--light': slide.light, '--shadow': slide.shadow}) as CSSProperties;
 
@@ -57,7 +58,7 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
     }}>
     <a className="showcase-browse" href="/products/">
       <span>Explore all products</span>
-      <span className="browse-arrow" aria-hidden="true">↗</span>
+      <span className="browse-arrow" aria-hidden="true"><ArrowUpRightIcon size={14} /></span>
     </a>
     {(previous === null ? [current] : [previous, current]).map(index => {
       const product = slides[index];

@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
 ---
 
 <Site
@@ -35,9 +36,9 @@ import Site from '../layouts/Site.astro';
         <div class="social-strip">
           <span>Follow us @baretos_international</span>
           <div class="social-pills">
-            <a href="https://www.instagram.com/baretos_international" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-            <a href="https://www.facebook.com/baretos_international" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
-            <a href="https://www.youtube.com/@baretos_international" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            <a href="https://www.instagram.com/baretos_international" target="_blank" rel="noopener noreferrer"><span>Instagram</span><Icon name="arrow-up-right" size={14} /></a>
+            <a href="https://www.facebook.com/baretos_international" target="_blank" rel="noopener noreferrer"><span>Facebook</span><Icon name="arrow-up-right" size={14} /></a>
+            <a href="https://www.youtube.com/@baretos_international" target="_blank" rel="noopener noreferrer"><span>YouTube</span><Icon name="arrow-up-right" size={14} /></a>
           </div>
         </div>
       </div>
@@ -160,7 +161,7 @@ import Site from '../layouts/Site.astro';
 
           <button class="submit-btn" type="submit">
             <span>Send enquiry</span>
-            <span class="arrow" aria-hidden="true">↗</span>
+            <Icon name="arrow-up-right" size={17} class="arrow" />
           </button>
 
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
@@ -322,7 +323,11 @@ import Site from '../layouts/Site.astro';
     gap: 10px;
   }
   .social-pills a {
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    min-height: 44px;
     border: 1px solid var(--line);
     border-radius: 999px;
     font-size: 13px;
@@ -441,7 +446,9 @@ import Site from '../layouts/Site.astro';
     height: 1px;
   }
   .choice-pill span {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -507,6 +514,10 @@ import Site from '../layouts/Site.astro';
   @media (max-width: 580px) {
     .field-row {
       grid-template-columns: 1fr;
+    }
+    .submit-btn {
+      width: 100%;
+      justify-content: space-between;
     }
   }
   @media (prefers-reduced-motion: reduce) {

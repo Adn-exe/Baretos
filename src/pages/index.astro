@@ -63,5 +63,14 @@ const description = 'Discover BanaKnows banana chips, made with Kerala-grown Nen
   .discover-head {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .discover-head h2 {font-size:clamp(50px,5.8vw,92px);line-height:1.02}
   .discover :global(.showcase) {height:calc(100svh - clamp(145px,13vw,205px))}
-  @media(max-width:700px){.discover-head h2{font-size:clamp(40px,10vw,52px)}}
+  @media(max-width:700px){
+    .process {min-height:auto}
+    .process-layout {padding-block:clamp(160px,30svh,240px) 40px}
+    .discover {min-height:auto;padding-block:clamp(36px,6vw,56px)}
+    .discover :global(.showcase) {height:clamp(480px,72svh,620px)}
+    .discover-head h2{font-size:clamp(40px,10vw,52px)}
+  }
+  @media(max-width:480px){
+    .process dl div {grid-template-columns:1fr;gap:4px}
+  }
 </style>

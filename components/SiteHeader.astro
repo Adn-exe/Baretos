@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 const brandLinks = [
   { label: 'BanaKnows', sub: 'Kerala Banana Chips', href: '/products/#range-bana-knows' },
   { label: 'Bumbee', sub: 'Made for Rebels', href: '/products/#range-bum-bee' }
@@ -40,7 +41,7 @@ const onProducts = currentPath === '/products';
             <span class="roll-front">Products</span>
             <span class="roll-back" aria-hidden="true">Products</span>
           </span>
-          <span class="caret" aria-hidden="true">▾</span>
+          <Icon name="chevron-down" size={14} class="caret" />
         </a>
         <div class="dropdown-menu" role="menu" aria-label="Product ranges">
           <span class="dropdown-label">Our Ranges</span>
@@ -50,13 +51,13 @@ const onProducts = currentPath === '/products';
                 <strong>{label}</strong>
                 <span>{sub}</span>
               </div>
-              <span class="dd-arrow" aria-hidden="true">↗</span>
+              <Icon name="arrow-up-right" size={15} class="dd-arrow" />
             </a>
           ))}
           <hr class="dropdown-divider" />
           <a class="dropdown-all" href="/products/" role="menuitem">
             <span>All products</span>
-            <span class="dd-arrow" aria-hidden="true">↗</span>
+            <Icon name="arrow-up-right" size={15} class="dd-arrow" />
           </a>
         </div>
       </div>
@@ -78,23 +79,23 @@ const onProducts = currentPath === '/products';
 
     <a class="products-link" href="/contact/" aria-current={currentPath === '/contact' ? 'page' : undefined}>
       <span>Contact</span>
-      <span class="arrow" aria-hidden="true">↗</span>
+      <Icon name="arrow-up-right" size={17} class="arrow" />
     </a>
 
     <details class="mobile-menu">
       <summary aria-label="Navigation menu"><span class="menu-icon" aria-hidden="true"></span></summary>
       <div class="menu-panel">
-        <a href="/">Home<span aria-hidden="true">↗</span></a>
-        <a href="/about/">About us<span aria-hidden="true">↗</span></a>
+        <a href="/"><span>Home</span><Icon name="arrow-up-right" size={15} /></a>
+        <a href="/about/"><span>About us</span><Icon name="arrow-up-right" size={15} /></a>
         <div class="mobile-group">
           <span class="mobile-group-label">Products</span>
           {productLinks.map(({ label, href }) => (
-            <a class="mobile-sub" href={href}>{label}<span aria-hidden="true">↗</span></a>
+            <a class="mobile-sub" href={href}><span>{label}</span><Icon name="arrow-up-right" size={14} /></a>
           ))}
         </div>
-        <a href="/why-choose-us/">Why choose us<span aria-hidden="true">↗</span></a>
-        <a href="/#discover">Featured<span aria-hidden="true">↗</span></a>
-        <a href="/contact/">Contact<span aria-hidden="true">↗</span></a>
+        <a href="/why-choose-us/"><span>Why choose us</span><Icon name="arrow-up-right" size={15} /></a>
+        <a href="/#discover"><span>Featured</span><Icon name="arrow-up-right" size={15} /></a>
+        <a href="/contact/"><span>Contact</span><Icon name="arrow-up-right" size={15} /></a>
       </div>
     </details>
   </nav>
@@ -322,7 +323,7 @@ const onProducts = currentPath === '/products';
     transform:scaleX(1);
   }
   .products-link .arrow {
-    font-size:19px;line-height:1;
+    display:inline-flex;
     transition:transform .34s cubic-bezier(.22, 1, .36, 1);
   }
   .products-link:hover .arrow,
@@ -338,23 +339,28 @@ const onProducts = currentPath === '/products';
     .masthead.is-scrolled .navigation {min-height:56px;padding:5px 8px 5px 18px;border-radius:32px 12px 32px 12px}
     .wordmark img {width:66px;height:30px}
     .section-links {display:none}
-    .products-link {font-size:13px;padding:10px 13px;gap:7px}
+    .products-link {font-size:13px;padding:10px 14px;gap:8px;min-height:44px}
     .mobile-menu {display:block}
-    summary {width:42px;height:44px;display:grid;place-items:center;cursor:pointer;list-style:none}
+    summary {width:44px;height:44px;display:grid;place-items:center;cursor:pointer;list-style:none}
     summary::-webkit-details-marker {display:none}
     .menu-icon {width:18px;height:9px;border-block:1.5px solid currentColor}
     details[open] .menu-icon {height:0;border-bottom:0}
     .menu-panel {
-      position:absolute;right:0;top:calc(100% + 6px);width:min(260px,100%);padding:8px 18px;
+      position:absolute;right:0;top:calc(100% + 6px);width:min(280px,calc(100vw - 24px));padding:8px 18px;
+      max-height:calc(100dvh - 84px);overflow-y:auto;
       background:var(--cream);color:var(--leaf);border:1px solid var(--line);border-radius:14px;
       box-shadow:0 10px 32px #3029221c;
     }
-    .menu-panel a {display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:550}
+    .menu-panel a {display:flex;align-items:center;justify-content:space-between;min-height:46px;font-weight:550}
     .menu-panel > a + a,
     .mobile-group {border-top:1px solid var(--line)}
     .mobile-group {padding-block:6px}
     .mobile-group-label {display:block;padding-block:8px 2px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-    .mobile-sub {padding-left:10px;min-height:38px !important;font-size:14px}
+    .mobile-sub {padding-left:10px;min-height:44px !important;font-size:14px}
+  }
+  @media (max-width:420px) {
+    .wordmark img {width:58px;height:26px}
+    .products-link {font-size:12px;padding:9px 12px;gap:6px}
   }
   @media (prefers-reduced-motion:reduce) {
     .masthead, .navigation, .roll-front, .roll-back, .products-link::before, .products-link .arrow, .caret, .dropdown-menu {transition:none}

@@ -194,7 +194,7 @@ const frontLineup = [
 </script>
 
 <style>
-  .product-page {padding-bottom:var(--section-space);background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 28%,var(--sage) 100%)}
+  .product-page {overflow-x:clip;padding-bottom:var(--section-space);background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 28%,var(--sage) 100%)}
   .catalog-banner {
     position:relative;isolation:isolate;overflow:hidden;
     padding-block:clamp(24px,3vw,44px) clamp(28px,3.5vw,48px);
@@ -363,7 +363,19 @@ const frontLineup = [
     .range-note {justify-self:start;text-align:left}
     .product-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  @media(max-width:640px) {
+    .stage-badge,
+    .stage-badge--hero {top:-10px;left:-6px}
+    .stage-badge {width:64px;height:42px}
+    .stage-badge--round {width:60px;height:60px;padding:8px}
+  }
   @media(max-width:520px) {
     .product-grid {grid-template-columns:1fr}
+    .lineup-back {margin-bottom:-28px}
+    .lineup-back .lineup-link {width:clamp(50px,15vw,72px)}
+    .lineup-front .lineup-link {width:clamp(46px,14vw,68px);margin-inline:-6px}
+    .lineup-front .lineup-link.center-pack {width:clamp(54px,16.5vw,78px)}
+    .search-btn {padding:10px 14px;min-height:44px}
+    .search-btn span {display:none}
   }
 </style>

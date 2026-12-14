@@ -1,10 +1,13 @@
+---
+import Icon from './Icon.astro';
+---
 <section class="contact-cta" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-cta-inner">
     <h2 id="contact-title">Let’s bring authentic flavours<br />of Kerala to your market.</h2>
     <div class="cta-group">
       <a class="pill-btn pill-primary" href="/contact/">
         <span>Get in touch</span>
-        <span class="btn-icon" aria-hidden="true">→</span>
+        <Icon name="arrow-right" size={16} class="btn-icon" />
       </a>
       <a class="pill-btn pill-outline" href="mailto:sales@baretos.in">
         <span>Email us</span>
@@ -94,6 +97,15 @@
     }
     h2 br {
       display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .cta-group,
+    .pill-btn {
+      width: 100%;
+    }
+    .pill-btn {
+      min-height: 48px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

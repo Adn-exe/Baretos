@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { products } from '@/src/data/catalog';
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from './ui/icons';
 
 const portraits = [
   { name: 'The collection', image: 'collection', alt: 'All five BanaKnows flavours on a wooden table' },
@@ -22,7 +23,7 @@ export function Hero() {
         <p className="eyebrow">BanaKnows · Kerala banana chips</p>
         <h1 id="hero-heading">The finest of Kerala.<br/><em>A crunch for <br/>the world.</em></h1>
         <p className="intro">Five flavours, one Kerala tradition. Our banana chips start with Nendran bananas sourced directly from local growers.</p>
-        <a className="cta" href="/products/#range-bana-knows">Explore the five flavours <span aria-hidden="true">↗</span></a>
+        <a className="cta" href="/products/#range-bana-knows">Explore the five flavours <ArrowUpRightIcon size={17} /></a>
       </div>
       <div className="hero-gallery" role="group" aria-label="BanaKnows photographs">
         <div className="hero-frame" key={portrait.image}>
@@ -31,8 +32,8 @@ export function Hero() {
         </div>
         <div className="hero-selector">
           <span aria-live="polite">{portrait.name}</span>
-          <button aria-label="Previous photograph" onClick={() => step(-1)}>←</button>
-          <button aria-label="Next photograph" onClick={() => step(1)}>→</button>
+          <button aria-label="Previous photograph" onClick={() => step(-1)}><ArrowLeftIcon size={18} /></button>
+          <button aria-label="Next photograph" onClick={() => step(1)}><ArrowRightIcon size={18} /></button>
         </div>
       </div>
     </section>

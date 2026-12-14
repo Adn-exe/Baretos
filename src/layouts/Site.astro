@@ -5,6 +5,7 @@ import '@fontsource-variable/dm-sans/standard.css';
 import 'lenis/dist/lenis.css';
 import '../styles/site.css';
 import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { ranges, rangeAnchor } from '../data/catalog';
 interface Props { title: string; description: string }
@@ -99,7 +100,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
     <div class="wrap footer-bottom">
       <p>© 2026 Baretos International Pvt Ltd. All rights reserved.</p>
-      <a class="back-top" href="#top">Back to top ↑</a>
+      <a class="back-top" href="#top"><span>Back to top</span><Icon name="arrow-up" size={15} /></a>
     </div>
   </footer>
 
@@ -193,8 +194,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     margin-top: 24px;
   }
   .social-links a {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     display: grid;
     place-items: center;
@@ -277,10 +278,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
     color: #b7d3be;
   }
   .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--cream);
     font-size: 13px;
     font-weight: 500;
-    padding-block: 4px;
+    padding-block: 8px;
   }
   .back-top:hover {
     color: var(--yellow);

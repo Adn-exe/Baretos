@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
 import PurposeHero from '../../components/PurposeHero.astro';
 
 const flavours = [
@@ -90,7 +91,6 @@ const mission = [
           alt="Illustration of Kerala houseboat, palm trees, Nendran bananas and crisp banana chips"
           loading="lazy"
         />
-        <p class="art-caption">100% Kerala Sourced · Authentic by Nature · Exceptional by Choice</p>
       </div>
 
       <div class="kerala-copy">
@@ -159,7 +159,7 @@ const mission = [
     <div class="flavours-actions">
       <a class="range-btn" href="/products/#range-bana-knows">
         <span>Explore BanaKnows range</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
+        <Icon name="arrow-up-right" size={16} class="btn-arrow" />
       </a>
     </div>
   </section>
@@ -184,7 +184,7 @@ const mission = [
 
       <ul class="mission-rows">
         {mission.map((item, index) => (
-          <li class="mission-row" tabindex="0">
+          <li class="mission-row" tabindex="0" aria-expanded="false">
             <div class="mission-row-head">
               <div class="mission-row-left">
                 <span class="mission-num">0{index + 1}</span>
@@ -192,7 +192,7 @@ const mission = [
               </div>
               <div class="mission-row-right">
                 <span class="mission-cue">{item.cue}</span>
-                <span class="mission-chevron" aria-hidden="true">&rsaquo;</span>
+                <Icon name="chevron-right" size={18} class="mission-chevron" />
               </div>
             </div>
             <div class="mission-detail">
@@ -206,7 +206,13 @@ const mission = [
 
       <div class="mission-foot">
         <span>Driven by Integrity. Defined by Quality.</span>
-        <strong>Sourcing &rarr; Craft &rarr; Growth</strong>
+        <strong class="mission-flow">
+          <span>Sourcing</span>
+          <Icon name="arrow-right" size={14} />
+          <span>Craft</span>
+          <Icon name="arrow-right" size={14} />
+          <span>Growth</span>
+        </strong>
       </div>
     </div>
   </section>
@@ -779,29 +785,36 @@ const mission = [
   }
   .mission-row:hover .mission-num,
   .mission-row:focus-within .mission-num,
+  .mission-row.is-open .mission-num,
   .mission-row:hover .mission-chevron,
-  .mission-row:focus-within .mission-chevron {
+  .mission-row:focus-within .mission-chevron,
+  .mission-row.is-open .mission-chevron {
     color: var(--leaf);
   }
   .mission-row:hover .mission-row-left h4,
-  .mission-row:focus-within .mission-row-left h4 {
+  .mission-row:focus-within .mission-row-left h4,
+  .mission-row.is-open .mission-row-left h4 {
     color: var(--leaf);
     transform: translateX(4px);
   }
   .mission-row:hover .mission-cue,
-  .mission-row:focus-within .mission-cue {
+  .mission-row:focus-within .mission-cue,
+  .mission-row.is-open .mission-cue {
     color: var(--ink);
   }
   .mission-row:hover .mission-chevron,
-  .mission-row:focus-within .mission-chevron {
+  .mission-row:focus-within .mission-chevron,
+  .mission-row.is-open .mission-chevron {
     transform: rotate(90deg);
   }
   .mission-row:hover .mission-detail,
-  .mission-row:focus-within .mission-detail {
+  .mission-row:focus-within .mission-detail,
+  .mission-row.is-open .mission-detail {
     grid-template-rows: 1fr;
   }
   .mission-row:hover .mission-detail p,
-  .mission-row:focus-within .mission-detail p {
+  .mission-row:focus-within .mission-detail p,
+  .mission-row.is-open .mission-detail p {
     opacity: 1;
   }
 
@@ -815,7 +828,10 @@ const mission = [
     font-size: 13px;
     color: var(--muted);
   }
-  .mission-foot strong {
+  .mission-flow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--leaf);
     font-weight: 600;
   }
@@ -1150,6 +1166,9 @@ const mission = [
     }
   }
 
+  @media (hover: none) {
+    .flavour-pack-popup { display: none; }
+  }
   @media (max-width: 580px) {
     .reasons-grid,
     .partners-grid {
@@ -1158,5 +1177,36 @@ const mission = [
     .flavour-row {
       grid-template-columns: repeat(2, 1fr);
     }
+    .flavour-tile:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      max-width: 240px;
+      width: 100%;
+      justify-self: center;
+    }
+  }
+  @media (max-width: 380px) {
+    .flavour-row {
+      grid-template-columns: 1fr;
+    }
+    .flavour-tile:last-child:nth-child(odd) {
+      max-width: none;
+    }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.mission-row').forEach(row => {
+    const toggle = () => {
+      const next = !row.classList.contains('is-open');
+      row.classList.toggle('is-open', next);
+      row.setAttribute('aria-expanded', next ? 'true' : 'false');
+    };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggle();
+      }
+    });
+  });
+</script>

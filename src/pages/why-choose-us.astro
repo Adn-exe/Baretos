@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
 import WhyChooseUsHome from '../../components/WhyChooseUsHome.astro';
 
 const values = [
@@ -127,7 +128,7 @@ const partnerCommitments = [
     <div class="partners-grid">
       {partnerCommitments.map(item => (
         <article class="partner-item reveal-card">
-          <span class="partner-check" aria-hidden="true">✓</span>
+          <span class="partner-check" aria-hidden="true"><Icon name="check" size={16} /></span>
           <div>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
@@ -137,7 +138,7 @@ const partnerCommitments = [
     </div>
 
     <div class="partners-action">
-      <a class="cta" href="/contact/">Partner with Baretos <span aria-hidden="true">↗</span></a>
+      <a class="cta" href="/contact/"><span>Partner with Baretos</span><Icon name="arrow-up-right" size={16} /></a>
     </div>
   </section>
 
@@ -156,10 +157,12 @@ const partnerCommitments = [
         </p>
         <div class="future-actions">
           <a class="cta" href="/products/#range-bana-knows">
-            Explore BanaKnows <span aria-hidden="true">↗</span>
+            <span>Explore BanaKnows</span>
+            <Icon name="arrow-up-right" size={16} />
           </a>
           <a class="cta cta-outline" href="/products/">
-            All Baretos Brands <span aria-hidden="true">↗</span>
+            <span>All Baretos Brands</span>
+            <Icon name="arrow-up-right" size={16} />
           </a>
         </div>
       </div>
@@ -453,6 +456,18 @@ const partnerCommitments = [
   @media (max-width: 580px) {
     .partners-grid {
       grid-template-columns: 1fr;
+    }
+    .value-step {
+      grid-template-columns: 38px 1fr;
+      gap: 14px;
+    }
+    .value-icon-box {
+      width: 38px;
+      height: 38px;
+    }
+    .future-actions .cta {
+      width: 100%;
+      justify-content: space-between;
     }
   }
 </style>

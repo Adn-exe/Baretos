@@ -20,6 +20,7 @@
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p { margin: 0 }
+main { overflow-x: clip }
 html { scroll-behavior: smooth; scroll-padding-top: 96px }
 html.lenis { scroll-behavior: auto }
 a { color: inherit; text-decoration: none }
@@ -70,8 +71,8 @@ h2 { font-size: clamp(42px, 4.8vw, 74px); line-height: 1.08; color: var(--leaf) 
 }
 .hero-selector span {margin-right:10px;text-shadow:0 1px 4px #180c04}
 .hero-selector button {
-  border:1px solid #fffc;border-radius:50%;width:42px;height:42px;background:#30180955;
-  color:inherit;font-size:20px;transition:background .2s;
+  border:1px solid #fffc;border-radius:50%;width:44px;height:44px;background:#30180955;
+  color:inherit;display:grid;place-items:center;transition:background .2s;
 }
 .hero-selector button:hover {background:var(--leaf)}
 @media(prefers-reduced-motion:no-preference) {
@@ -110,8 +111,10 @@ h2 { font-size: clamp(42px, 4.8vw, 74px); line-height: 1.08; color: var(--leaf) 
 .question-list details:last-child {border-bottom:1px solid var(--line)}
 .question-list summary {display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-size:clamp(16px,1.3vw,20px);font-weight:550;padding:19px 0;list-style:none}
 .question-list summary::-webkit-details-marker {display:none}
-.question-list summary::after {content:"+";color:var(--leaf);font-size:24px;line-height:1}
-.question-list details[open] summary::after {content:"−"}
+.question-list .faq-icon-minus {display:none;color:var(--leaf)}
+.question-list .faq-icon-plus {color:var(--leaf)}
+.question-list details[open] .faq-icon-plus {display:none}
+.question-list details[open] .faq-icon-minus {display:inline-block}
 .question-list details p {margin:0 0 20px;max-width:58ch;line-height:1.6;color:var(--muted)}
 @media(prefers-reduced-motion:reduce) {.range-photo {transition:none}}
 @media (max-width: 700px) {

@@ -1,0 +1,81 @@
+---
+interface Props {
+  name:
+    | 'arrow-up-right'
+    | 'arrow-right'
+    | 'arrow-left'
+    | 'arrow-down'
+    | 'arrow-up'
+    | 'chevron-down'
+    | 'chevron-right'
+    | 'check'
+    | 'plus'
+    | 'minus';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['ui-icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.85"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'arrow-up-right' && (
+    <>
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </>
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  )}
+  {name === 'arrow-left' && (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 18-6-6 6-6" />
+    </>
+  )}
+  {name === 'arrow-down' && (
+    <>
+      <path d="M12 5v14" />
+      <path d="m6 13 6 6 6-6" />
+    </>
+  )}
+  {name === 'arrow-up' && (
+    <>
+      <path d="M12 19V5" />
+      <path d="m6 11 6-6 6 6" />
+    </>
+  )}
+  {name === 'chevron-down' && <path d="m6 9 6 6 6-6" />}
+  {name === 'chevron-right' && <path d="m9 6 6 6-6 6" />}
+  {name === 'check' && <path d="m5 12 5 5L20 7" />}
+  {name === 'plus' && (
+    <>
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+    </>
+  )}
+  {name === 'minus' && <path d="M5 12h14" />}
+</svg>
+
+<style>
+  .ui-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+</style>

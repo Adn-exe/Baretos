@@ -112,14 +112,14 @@
 @media(max-width:700px) {
   .showcase {min-height:510px}
   .showcase::after {background:linear-gradient(to top,#14090df5 3%,#160b0ba8 32%,transparent 64%)}
-  .scene-pack {top:4%;height:min(54%, calc(92% - 220px));width:85%;left:7.5%}
-  .copy-stack {bottom:calc(4% + 76px);width:90%}
+  .scene-pack {top:10%;height:min(58%, calc(92% - 175px));width:90%;left:5%}
+  .copy-stack {bottom:calc(4% + 82px);width:90%}
   .flavour-badge {width:104px;height:clamp(55px,8svh,78px);margin-bottom:8px}
   .scene-copy h2 {font-size:clamp(40px,11.8vw,64px);margin-bottom:5px}
   .scene-copy p.word-mask {font-size:clamp(14px,3.9vw,18px)}
-  .previews {bottom:4%;gap:7px}.previews button{width:46px}
-  .showcase-browse {padding:8px 12px 8px 14px;gap:8px;font-size:12px;border-radius:0 8px 0 18px}
-  .showcase-browse .browse-arrow {width:22px;height:22px;font-size:12px}
+  .previews {bottom:4%;gap:7px}.previews button{width:44px;min-height:52px}
+  .showcase-browse {padding:8px 12px 8px 14px;gap:8px;font-size:12px;border-radius:0 8px 0 18px;min-height:40px}
+  .showcase-browse .browse-arrow {width:24px;height:24px}
 }
 @media(prefers-reduced-motion:reduce) {
   .entering,.entering .scene-pack,.scene-copy .word-mask > span,.scene-copy .flavour-badge {animation:none}

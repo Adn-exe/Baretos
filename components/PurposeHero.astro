@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 interface Props {
   id?: string;
   headingTag?: 'h1' | 'h2';
@@ -23,7 +24,7 @@ const titleId = id ? `${id}-title` : 'purpose-hero-title';
       {showLink && (
         <a class="purpose-link" href="/about/">
           <span>Learn more</span>
-          <span aria-hidden="true">↗</span>
+          <Icon name="arrow-up-right" size={16} />
         </a>
       )}
     </div>
