@@ -10,8 +10,9 @@ const productLinks = [
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const onProducts = currentPath === '/products';
+const isHome = currentPath === '';
 ---
-<header class="masthead" id="site-masthead">
+<header class:list={['masthead', { 'masthead--overlay': isHome }]} id="site-masthead">
   <nav class="navigation" aria-label="Main navigation">
     <a class="wordmark" href="/" aria-label="Baretos home"><img src="/assets/baretos.png" alt="Baretos" /></a>
 
@@ -129,7 +130,22 @@ const onProducts = currentPath === '/products';
     position:sticky; top:0; z-index:30;
     padding:0 0;
     pointer-events:none;
-    transition:padding .48s cubic-bezier(.22, 1, .36, 1);
+    transition:padding .48s cubic-bezier(.22, 1, .36, 1), opacity .4s cubic-bezier(.22, 1, .36, 1), transform .45s cubic-bezier(.22, 1, .36, 1);
+  }
+  .masthead--overlay {
+    position:fixed; top:0; left:0; right:0;
+    opacity:0;
+    transform:translateY(-100%);
+  }
+  .masthead--overlay .navigation {
+    pointer-events:none;
+  }
+  .masthead--overlay.is-scrolled {
+    opacity:1;
+    transform:translateY(0);
+  }
+  .masthead--overlay.is-scrolled .navigation {
+    pointer-events:auto;
   }
   .navigation {
     pointer-events:auto;
