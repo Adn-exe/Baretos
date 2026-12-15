@@ -3,7 +3,6 @@ import Site from '../layouts/Site.astro';
 import PurposeHero from '../../components/PurposeHero.astro';
 import WhyChooseUsHome from '../../components/WhyChooseUsHome.astro';
 import { ScrollHeroSequence } from '../../components/ScrollHeroSequence';
-import { Hero } from '../../components/Hero';
 import { OrbitSlider } from '../../components/ui/orbit-slider';
 import { featuredProducts } from '../data/catalog';
 import '../styles/showcase.css';
@@ -12,7 +11,6 @@ const description = 'Discover BanaKnows banana chips, made with Kerala-grown Nen
 ---
 <Site {title} {description}>
   <ScrollHeroSequence client:load />
-  <Hero client:load />
   <PurposeHero id="about" headingTag="h2" showLink />
   <section id="process" class="process" aria-labelledby="process-title">
     <img class="process-art" src="/assets/profile/crunch-panorama.webp" width="1920" height="1080"

@@ -7,7 +7,7 @@ interface Props {
 const { showCta = true } = Astro.props;
 ---
 
-<section class="why-home" id="why-choose-us" aria-labelledby="why-home-title">
+<section class:list={['why-home', { 'why-home--page': !showCta }]} id="why-choose-us" aria-labelledby="why-home-title">
   <div class="wrap why-stack">
     <div class="why-top">
       <div class="why-intro">
@@ -62,8 +62,13 @@ const { showCta = true } = Astro.props;
     min-height: 100svh;
     display: grid;
     align-items: center;
-    padding-block: clamp(84px, 9svh, 112px) clamp(40px, 5svh, 64px);
+    padding-block: clamp(44px, 5.5svh, 68px) clamp(40px, 5svh, 64px);
     border-top: 1px solid var(--line);
+  }
+  .why-home--page {
+    min-height: auto;
+    border-top: 0;
+    padding-block: clamp(32px, 4.5svh, 52px) clamp(48px, 6svh, 72px);
   }
   .why-stack {
     display: flex;

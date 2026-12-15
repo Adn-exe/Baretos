@@ -48,43 +48,18 @@ export function ScrollHeroSequence() {
       const ih = img.naturalHeight;
       if (!iw || !ih) return;
 
-      const isPortrait = targetW < targetH;
-      const scale = isPortrait
-        ? Math.max(targetW / iw, (targetH * 0.56) / ih)
-        : Math.max(targetW / iw, targetH / ih);
+      const scale = Math.max(targetW / iw, targetH / ih);
       const drawW = iw * scale;
       const drawH = ih * scale;
       const dx = (targetW - drawW) * 0.5;
-      const dy = isPortrait ? (targetH - drawH) * 0.45 : (targetH - drawH) * 0.5;
+      const dy = (targetH - drawH) * 0.5;
 
-      const bgGrad = ctx.createRadialGradient(
-        targetW * 0.5,
-        targetH * 0.45,
-        targetW * 0.08,
-        targetW * 0.5,
-        targetH * 0.5,
-        Math.max(targetW, targetH) * 0.72
-      );
-      bgGrad.addColorStop(0, '#2a1804');
-      bgGrad.addColorStop(1, '#100902');
-      ctx.fillStyle = bgGrad;
+      ctx.fillStyle = '#140c02';
       ctx.fillRect(0, 0, targetW, targetH);
 
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, dx, dy, drawW, drawH);
-
-      if (isPortrait) {
-        const topFade = ctx.createLinearGradient(0, dy, 0, dy + drawH * 0.18);
-        topFade.addColorStop(0, '#120a02');
-        topFade.addColorStop(1, 'rgba(18, 10, 2, 0)');
-        ctx.fillStyle = topFade;
-        ctx.fillRect(0, Math.max(0, dy - 2), targetW, drawH * 0.18 + 4);
-
-        const bottomFade = ctx.createLinearGradient(0, dy + drawH * 0.78, 0, dy + drawH);
-        bottomFade.addColorStop(0, 'rgba(16, 9, 2, 0)');
-        bottomFade.addColorStop(1, '#100902');
-        ctx.fillStyle = bottomFade;
-        ctx.fillRect(0, dy + drawH * 0.78, targetW, drawH * 0.24 + 4);
-      }
     };
 
     const findBestLoaded = (target: number): number => {
