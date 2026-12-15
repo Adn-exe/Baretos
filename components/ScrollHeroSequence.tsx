@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownIcon, ArrowUpRightIcon } from './ui/icons';
+import { SequencePreloader } from './SequencePreloader';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const TOTAL_FRAMES = 241;
+const MIN_PRELOADER_MS = 4200;
+const MAX_WAIT_MS = 6800;
 const frameUrl = (index: number) =>
   `/assets/hero-sequence/frame-${String(index + 1).padStart(3, '0')}.webp`;
 
@@ -16,6 +19,13 @@ export function ScrollHeroSequence() {
   const scrimRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
+  const [showPreloader, setShowPreloader] = useState(true);
+  const [loadProgress, setLoadProgress] = useState(0);
+  const [preloaderReady, setPreloaderReady] = useState(false);
+
+  const handlePreloaderDone = useCallback(() => {
+    setShowPreloader(false);
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -31,6 +41,9 @@ export function ScrollHeroSequence() {
     let currentTargetFrame = motionQuery.matches ? TOTAL_FRAMES - 1 : 0;
     let lastDrawnActual = -1;
     let cancelled = false;
+    let loadedCount = 0;
+    let allLoaded = false;
+    const startTime = performance.now();
 
     const drawCover = (img: HTMLImageElement) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -105,6 +118,7 @@ export function ScrollHeroSequence() {
         }
         img.decoding = 'async';
         img.onload = () => {
+          loadedCount += 1;
           if (!cancelled) {
             if (idx === currentTargetFrame || lastDrawnActual === -1) {
               renderFrame(currentTargetFrame, true);
@@ -112,7 +126,10 @@ export function ScrollHeroSequence() {
           }
           resolve();
         };
-        img.onerror = () => resolve();
+        img.onerror = () => {
+          loadedCount += 1;
+          resolve();
+        };
         images[idx] = img;
         img.src = frameUrl(idx);
       });
@@ -139,9 +156,30 @@ export function ScrollHeroSequence() {
 
       await loadInBatches(keyframes, 8);
       await loadInBatches(rest, 10);
+      allLoaded = true;
     };
 
     preloadSequence();
+
+    let progressRaf = 0;
+    if (!motionQuery.matches) {
+      const tickProgress = () => {
+        if (cancelled) return;
+        const elapsed = performance.now() - startTime;
+        const timeFraction = Math.min(1, elapsed / MIN_PRELOADER_MS);
+        const frameFraction = loadedCount / TOTAL_FRAMES;
+        const combinedPct = Math.round(Math.min(timeFraction, Math.max(frameFraction, 0.08)) * 100);
+        setLoadProgress(prev => (combinedPct > prev ? combinedPct : prev));
+
+        if (elapsed >= MIN_PRELOADER_MS && (allLoaded || elapsed >= MAX_WAIT_MS)) {
+          setLoadProgress(100);
+          setPreloaderReady(true);
+          return;
+        }
+        progressRaf = requestAnimationFrame(tickProgress);
+      };
+      progressRaf = requestAnimationFrame(tickProgress);
+    }
 
     const ro = new ResizeObserver(() => {
       renderFrame(currentTargetFrame, true);
@@ -149,6 +187,7 @@ export function ScrollHeroSequence() {
     ro.observe(stage);
 
     if (motionQuery.matches) {
+      setShowPreloader(false);
       if (scrimRef.current) scrimRef.current.style.opacity = '0.58';
       if (cueRef.current) cueRef.current.style.display = 'none';
       if (logoRef.current) {
@@ -255,13 +294,22 @@ export function ScrollHeroSequence() {
 
     return () => {
       cancelled = true;
+      if (progressRaf) cancelAnimationFrame(progressRaf);
       ro.disconnect();
       mm.revert();
     };
   }, []);
 
   return (
-    <section ref={sectionRef} className="seq-hero" aria-label="Baretos animated showcase">
+    <>
+      {showPreloader && (
+        <SequencePreloader
+          progress={loadProgress}
+          ready={preloaderReady}
+          onComplete={handlePreloaderDone}
+        />
+      )}
+      <section ref={sectionRef} className="seq-hero" aria-label="Baretos animated showcase">
       <div ref={stageRef} className="seq-stage">
         <canvas ref={canvasRef} className="seq-canvas" />
         <div ref={scrimRef} className="seq-scrim" aria-hidden="true" />
@@ -289,5 +337,6 @@ export function ScrollHeroSequence() {
         </div>
       </div>
     </section>
+    </>
   );
 }

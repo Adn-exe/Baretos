@@ -143,6 +143,16 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
     initLenis();
 
+    window.addEventListener('baretos:scroll-lock', event => {
+      const locked = Boolean((event as CustomEvent<{ locked?: boolean }>).detail?.locked);
+      if (locked) {
+        lenis?.stop();
+      } else {
+        lenis?.start();
+        ScrollTrigger.refresh();
+      }
+    });
+
     motionQuery.addEventListener('change', event => {
       if (event.matches) destroyLenis();
       else initLenis();
