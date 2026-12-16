@@ -9,8 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 const TOTAL_FRAMES = 241;
 const MIN_PRELOADER_MS = 4200;
 const MAX_WAIT_MS = 6800;
-const frameUrl = (index: number) =>
-  `/assets/hero-sequence/frame-${String(index + 1).padStart(3, '0')}.webp`;
+const frameUrl = (index: number, mobilePortrait: boolean) =>
+  `/${mobilePortrait ? 'assets/hero-sequence-mobile' : 'assets/hero-sequence'}/frame-${String(index + 1).padStart(3, '0')}.webp`;
 
 export function ScrollHeroSequence() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,9 +22,20 @@ export function ScrollHeroSequence() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
   const [preloaderReady, setPreloaderReady] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-aspect-ratio: 1/1)').matches : false
+  );
 
   const handlePreloaderDone = useCallback(() => {
     setShowPreloader(false);
+  }, []);
+
+  useEffect(() => {
+    const aspectQuery = window.matchMedia('(max-aspect-ratio: 1/1)');
+    setIsPortrait(aspectQuery.matches);
+    const onAspectChange = (event: MediaQueryListEvent) => setIsPortrait(event.matches);
+    aspectQuery.addEventListener('change', onAspectChange);
+    return () => aspectQuery.removeEventListener('change', onAspectChange);
   }, []);
 
   useEffect(() => {
@@ -49,17 +60,16 @@ export function ScrollHeroSequence() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssW = stage.clientWidth || window.innerWidth;
       const cssH = stage.clientHeight || window.innerHeight;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      if (!iw || !ih) return;
+
       const targetW = Math.round(cssW * dpr);
       const targetH = Math.round(cssH * dpr);
-
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
       }
-
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
-      if (!iw || !ih) return;
 
       const scale = Math.max(targetW / iw, targetH / ih);
       const drawW = iw * scale;
@@ -131,7 +141,7 @@ export function ScrollHeroSequence() {
           resolve();
         };
         images[idx] = img;
-        img.src = frameUrl(idx);
+        img.src = frameUrl(idx, isPortrait);
       });
 
     // Progressive preload: frame 0 + last frame immediately, then 4x keyframes, then fill-in
@@ -298,7 +308,7 @@ export function ScrollHeroSequence() {
       ro.disconnect();
       mm.revert();
     };
-  }, []);
+  }, [isPortrait]);
 
   return (
     <>
