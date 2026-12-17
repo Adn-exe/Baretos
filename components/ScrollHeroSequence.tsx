@@ -22,20 +22,9 @@ export function ScrollHeroSequence() {
   const [showPreloader, setShowPreloader] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
   const [preloaderReady, setPreloaderReady] = useState(false);
-  const [isPortrait, setIsPortrait] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(max-aspect-ratio: 1/1)').matches : false
-  );
 
   const handlePreloaderDone = useCallback(() => {
     setShowPreloader(false);
-  }, []);
-
-  useEffect(() => {
-    const aspectQuery = window.matchMedia('(max-aspect-ratio: 1/1)');
-    setIsPortrait(aspectQuery.matches);
-    const onAspectChange = (event: MediaQueryListEvent) => setIsPortrait(event.matches);
-    aspectQuery.addEventListener('change', onAspectChange);
-    return () => aspectQuery.removeEventListener('change', onAspectChange);
   }, []);
 
   useEffect(() => {
@@ -48,6 +37,10 @@ export function ScrollHeroSequence() {
     if (!ctx) return;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobilePortrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+    const hasTargetHash =
+      document.documentElement.classList.contains('skip-preloader') ||
+      (Boolean(window.location.hash) && window.location.hash !== '#top');
     const images: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
     let currentTargetFrame = motionQuery.matches ? TOTAL_FRAMES - 1 : 0;
     let lastDrawnActual = -1;
@@ -57,9 +50,9 @@ export function ScrollHeroSequence() {
     const startTime = performance.now();
 
     const drawCover = (img: HTMLImageElement) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssW = stage.clientWidth || window.innerWidth;
       const cssH = stage.clientHeight || window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, cssW < cssH ? 1.5 : 2);
       const iw = img.naturalWidth;
       const ih = img.naturalHeight;
       if (!iw || !ih) return;
@@ -141,7 +134,7 @@ export function ScrollHeroSequence() {
           resolve();
         };
         images[idx] = img;
-        img.src = frameUrl(idx, isPortrait);
+        img.src = frameUrl(idx, mobilePortrait);
       });
 
     // Progressive preload: frame 0 + last frame immediately, then 4x keyframes, then fill-in
@@ -171,8 +164,12 @@ export function ScrollHeroSequence() {
 
     preloadSequence();
 
+    if (hasTargetHash) {
+      setShowPreloader(false);
+    }
+
     let progressRaf = 0;
-    if (!motionQuery.matches) {
+    if (!motionQuery.matches && !hasTargetHash) {
       const tickProgress = () => {
         if (cancelled) return;
         const elapsed = performance.now() - startTime;
@@ -225,8 +222,8 @@ export function ScrollHeroSequence() {
             trigger: section,
             pin: stage,
             start: 'top top',
-            end: isMobile ? '+=220%' : '+=320%',
-            scrub: 0.55,
+            end: isMobile ? '+=180%' : '+=300%',
+            scrub: isMobile ? 0.45 : 0.55,
             anticipatePin: 1,
             invalidateOnRefresh: true
           }
@@ -302,13 +299,24 @@ export function ScrollHeroSequence() {
       }
     );
 
+    if (hasTargetHash) {
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        const targetId = window.location.hash.slice(1);
+        const target = targetId ? document.getElementById(targetId) : null;
+        if (target) {
+          target.scrollIntoView({ behavior: 'auto' });
+        }
+      });
+    }
+
     return () => {
       cancelled = true;
       if (progressRaf) cancelAnimationFrame(progressRaf);
       ro.disconnect();
       mm.revert();
     };
-  }, [isPortrait]);
+  }, []);
 
   return (
     <>

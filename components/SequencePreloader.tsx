@@ -73,6 +73,11 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
 
   // Lock page/Lenis scrolling while preloader is active
   useEffect(() => {
+    const hasTargetHash =
+      document.documentElement.classList.contains('skip-preloader') ||
+      (Boolean(window.location.hash) && window.location.hash !== '#top');
+    if (hasTargetHash) return;
+
     document.documentElement.style.overflow = 'hidden';
     window.dispatchEvent(new CustomEvent('baretos:scroll-lock', { detail: { locked: true } }));
 
