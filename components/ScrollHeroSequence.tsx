@@ -209,7 +209,10 @@ export function ScrollHeroSequence() {
     }
 
     const mm = gsap.matchMedia();
-    const playhead = { frame: 0 };
+    const frameFromProgress = (progress: number) => {
+      const t = Math.min(1, Math.max(0, progress / 0.8));
+      return Math.round(t * (TOTAL_FRAMES - 1));
+    };
 
     mm.add(
       {
@@ -226,22 +229,18 @@ export function ScrollHeroSequence() {
             end: isMobile ? '+=180%' : '+=300%',
             scrub: isMobile ? 0.45 : 0.55,
             anticipatePin: 1,
-            invalidateOnRefresh: true
+            invalidateOnRefresh: true,
+            onUpdate: self => {
+              renderFrame(frameFromProgress(self.progress));
+            },
+            onRefresh: self => {
+              renderFrame(frameFromProgress(self.progress), true);
+            }
           }
         });
 
-        tl.to(
-          playhead,
-          {
-            frame: TOTAL_FRAMES - 1,
-            ease: 'none',
-            duration: 0.8,
-            onUpdate: () => {
-              renderFrame(Math.round(playhead.frame));
-            }
-          },
-          0
-        );
+        // Keep total timeline duration 1.0 aligned with progress 0 -> 1
+        tl.to({}, { duration: 0.8 }, 0);
 
         if (cueRef.current) {
           tl.to(
