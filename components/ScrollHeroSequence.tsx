@@ -13,6 +13,27 @@ const SEQUENCE_VERSION = '20261217';
 const frameUrl = (index: number, mobilePortrait: boolean) =>
   `/${mobilePortrait ? 'assets/hero-sequence-mobile' : 'assets/hero-sequence'}/frame-${String(index + 1).padStart(3, '0')}.webp?v=${SEQUENCE_VERSION}`;
 
+const STORY_BEATS = [
+  {
+    eyebrow: 'Kerala · Sunrise',
+    headline: 'Born in the heart of Kerala.',
+    enter: 0.02,
+    exit: 0.22
+  },
+  {
+    eyebrow: '100% Nendran & Real Potatoes',
+    headline: 'Sliced thin. Crafted with care.',
+    enter: 0.27,
+    exit: 0.48
+  },
+  {
+    eyebrow: 'Zero Palm Oil · Zero Trans Fat',
+    headline: 'Every bite, pure crunch.',
+    enter: 0.53,
+    exit: 0.74
+  }
+];
+
 export function ScrollHeroSequence() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -20,6 +41,7 @@ export function ScrollHeroSequence() {
   const scrimRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
+  const beatRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [showPreloader, setShowPreloader] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
   const [preloaderReady, setPreloaderReady] = useState(false);
@@ -267,6 +289,22 @@ export function ScrollHeroSequence() {
           );
         }
 
+        STORY_BEATS.forEach((beat, idx) => {
+          const el = beatRefs.current[idx];
+          if (!el) return;
+          tl.fromTo(
+            el,
+            { opacity: 0, y: 18 },
+            { opacity: 1, y: 0, ease: 'power2.out', duration: 0.06 },
+            beat.enter
+          );
+          tl.to(
+            el,
+            { opacity: 0, y: -14, ease: 'power2.in', duration: 0.055 },
+            beat.exit
+          );
+        });
+
         tl.to(
           canvas,
           {
@@ -330,7 +368,23 @@ export function ScrollHeroSequence() {
       <section ref={sectionRef} className="seq-hero" aria-label="Baretos animated showcase">
       <div ref={stageRef} className="seq-stage">
         <canvas ref={canvasRef} className="seq-canvas" />
+        <div className="seq-story-grad" aria-hidden="true" />
         <div ref={scrimRef} className="seq-scrim" aria-hidden="true" />
+
+        <div className="seq-story" aria-hidden="true">
+          {STORY_BEATS.map((beat, idx) => (
+            <div
+              key={beat.headline}
+              ref={el => {
+                beatRefs.current[idx] = el;
+              }}
+              className="seq-beat"
+            >
+              <span className="seq-beat-eyebrow">{beat.eyebrow}</span>
+              <p className="seq-beat-line">{beat.headline}</p>
+            </div>
+          ))}
+        </div>
 
         <div ref={cueRef} className="seq-cue">
           <span>Scroll to explore</span>
