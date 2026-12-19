@@ -1,32 +1,32 @@
 export const crunchReasons = [
   {
     title: 'Hygienically Made & Packed',
-    text: 'Prepared and packed with careful attention to hygiene and quality at every stage.',
+    text: 'From handling the bananas and potatoes to sealing each pack, we take care with hygiene at every step.',
     icon: 'hygiene'
   },
   {
     title: 'Zero Palm Oil',
-    text: 'Made without palm oil, offering a thoughtfully crafted snacking experience.',
+    text: 'We make BanaKnows banana chips and Bumbee potato chips without palm oil.',
     icon: 'no-palm'
   },
   {
     title: 'Zero Trans Fat',
-    text: 'A satisfying crunch with zero trans fat, without compromising on taste.',
+    text: 'Both BanaKnows and Bumbee chips contain zero trans fat.',
     icon: 'no-fat'
   },
   {
     title: 'Zero Cholesterol',
-    text: 'Naturally cholesterol-free banana chips, delivering great taste in every bite.',
+    text: 'BanaKnows banana chips and Bumbee potato chips are cholesterol-free.',
     icon: 'heart'
   },
   {
-    title: 'Selected Nendran Bananas',
-    text: "Crafted from carefully selected Nendran bananas, celebrating Kerala's rich agricultural heritage.",
+    title: 'Kerala Nendran Bananas',
+    text: "BanaKnows starts with Kerala-grown Nendran bananas. Classic Pink Salt lets their flavour come through.",
     icon: 'banana'
   },
   {
-    title: 'Crispy & Delicious',
-    text: 'Perfectly crispy, wonderfully flavourful and irresistibly satisfying with every crunch.',
+    title: 'Seasoned Potato Chips',
+    text: 'Bumbee pairs a light potato crunch with Creamy Onion, Saucy Tomato or a zesty Lemon Chilli seasoning.',
     icon: 'crunch'
   }
 ];

@@ -32,8 +32,8 @@ const partnerCommitments = [
     text: 'Carefully selected Kerala-grown Nendran bananas chosen for maturity and firmness.'
   },
   {
-    title: 'Direct Grower Relationships',
-    text: 'Direct sourcing from banana growers keeps us closely connected to the land.'
+    title: 'Bumbee Potato Chips',
+    text: 'Creamy Onion, Saucy Tomato and Lemon Chilli bring three distinct flavours to our potato range.'
   },
   {
     title: 'Hygienic Food Processing',
@@ -56,7 +56,7 @@ const partnerCommitments = [
 
 <Site
   title="Why Choose Us | Baretos International"
-  description="Discover why retailers, distributors, and consumers choose Baretos International and BanaKnows Kerala banana chips—direct origin sourcing, core values, and retail commitment."
+  description="Meet BanaKnows banana chips and Bumbee potato chips. Explore the ingredients, flavours and values behind both Baretos ranges."
 >
   <WhyChooseUsHome showCta={false} />
 
@@ -138,7 +138,12 @@ const partnerCommitments = [
     </div>
 
     <div class="partners-action">
-      <a class="cta" href="/contact/"><span>Partner with Baretos</span><Icon name="arrow-up-right" size={16} /></a>
+      <a class="baretos-btn baretos-btn--gold" href="/contact/">
+        <span class="btn-label">Partner with Baretos</span>
+        <span class="btn-cap" aria-hidden="true">
+          <span class="btn-ring"><Icon name="send" size={14} /></span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -150,32 +155,28 @@ const partnerCommitments = [
         <h2 id="future-title">The future of <em>Kerala snacking.</em></h2>
         <p class="future-lead">The world is ready for a different kind of crunch.</p>
         <p>
-          Great food has the power to cross borders, connect cultures and create memorable experiences. By combining regional authenticity with contemporary flavour innovation, vibrant packaging and an international brand outlook, we are creating a fresh identity for one of Kerala’s most iconic snacks.
+          Great food has the power to cross borders, connect cultures and create memorable experiences. By combining regional authenticity with contemporary flavour innovation, vibrant packaging and an international brand outlook, we bring the flavours of BanaKnows banana chips and Bumbee potato chips to new audiences.
         </p>
         <p class="closing-motto">
           Our roots will always remain in Kerala. <strong>Our ambitions extend far beyond.</strong>
         </p>
         <div class="future-actions">
-          <a class="cta" href="/products/#range-bana-knows">
-            <span>Explore BanaKnows</span>
-            <Icon name="arrow-up-right" size={16} />
+          <a class="baretos-btn" href="/products/#range-bana-knows">
+            <span class="btn-label">Explore BanaKnows</span>
+            <span class="btn-cap" aria-hidden="true">
+              <span class="btn-ring"><Icon name="shopping-bag" size={15} /></span>
+            </span>
           </a>
-          <a class="cta cta-outline" href="/products/">
-            <span>All Baretos Brands</span>
-            <Icon name="arrow-up-right" size={16} />
+          <a class="baretos-btn baretos-btn--spice" href="/products/#range-bum-bee">
+            <span class="btn-label">Explore Bumbee</span>
+            <span class="btn-cap" aria-hidden="true">
+              <span class="btn-ring"><Icon name="shopping-bag" size={15} /></span>
+            </span>
           </a>
         </div>
       </div>
 
-      <div class="future-seal" aria-label="BanaKnows brand promise">
-        <p class="seal-eyebrow">BanaKnows</p>
-        <p class="seal-quote">The Finest of Kerala.<br /><em>A Crunch for the World.</em></p>
-        <img
-          src="/assets/profile/collection.webp"
-          alt="BanaKnows five-flavour banana chips collection"
-          loading="lazy"
-        />
-      </div>
+      <div class="future-art"><img src="/assets/profile/chip-process.webp" alt="" loading="lazy" decoding="async" width="1920" height="1080" /></div>
     </div>
   </section>
 </Site>
@@ -392,33 +393,8 @@ const partnerCommitments = [
     color: var(--cream);
   }
 
-  .future-seal {
-    text-align: center;
-    background: var(--cream);
-    padding: 28px 24px 20px;
-    border-radius: 36px 12px 36px 12px;
-    box-shadow: 0 18px 36px #19251c16;
-  }
-  .seal-eyebrow {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--leaf);
-  }
-  .seal-quote {
-    font-family: var(--display);
-    font-size: clamp(26px, 2.4vw, 34px);
-    line-height: 1.12;
-    color: var(--leaf);
-    margin: 8px 0 18px;
-  }
-  .future-seal img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 20px 6px 20px 6px;
-  }
+  .future-art {overflow:hidden; border-radius:16px;aspect-ratio:1.25}
+  .future-art img {display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
 
   /* Scroll-driven entry animations (Modern Web Guidance: compositor-only, reduced-motion safe) */
   @media (prefers-reduced-motion: no-preference) {

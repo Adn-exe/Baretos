@@ -23,10 +23,14 @@ const { showCta = true } = Astro.props;
           From direct relationships with Kerala’s Nendran banana growers to hygienic processing and vibrant packaging, we deliver consistent crunch and authentic flavour for consumers and retail partners alike.
         </p>
         {showCta && (
-          <a class="why-cta" href="/why-choose-us/">
-            <span>Explore our standards</span>
-            <Icon name="chevron-right" size={14} />
-          </a>
+          <div class="why-cta-wrap">
+            <a class="baretos-btn" href="/why-choose-us/">
+              <span class="btn-label">Explore our standards</span>
+              <span class="btn-cap" aria-hidden="true">
+                <span class="btn-ring"><Icon name="shield-check" size={15} /></span>
+              </span>
+            </a>
+          </div>
         )}
       </div>
 
@@ -114,20 +118,8 @@ const { showCta = true } = Astro.props;
     line-height: 1.65;
     color: var(--muted);
   }
-  .why-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  .why-cta-wrap {
     margin-top: 22px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    background: var(--leaf);
-    color: var(--cream);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: background 0.2s ease, transform 0.2s ease;
   }
   .why-cta:hover {
     background: #004b28;

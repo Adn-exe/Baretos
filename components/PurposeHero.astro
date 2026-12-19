@@ -13,19 +13,29 @@ const titleId = id ? `${id}-title` : 'purpose-hero-title';
 <section class="purpose-band" id={id} aria-labelledby={titleId}>
   <div class="wrap purpose-hero">
     <div class="purpose-content">
-      <p class="eyebrow">Baretos International Pvt Ltd · Est. 2025 · Kerala, India</p>
+      <p class="eyebrow">Baretos International Pvt. Ltd. · Established 2025 · Kerala, India</p>
       <Heading id={titleId}>Building food brands <em>with purpose.</em></Heading>
       <p class="lead">
-        Founded in 2025, Baretos International Pvt Ltd is an emerging Indian food company built on the conviction that profitability and integrity can coexist.
+        Baretos International Pvt. Ltd. is an emerging Indian food company driven by a clear vision: to build sustainable, scalable and trusted food brands while creating long-term value through integrity, innovation and operational excellence.
       </p>
       <p>
-        Our business model connects every vital stage of the food value chain—from direct agricultural sourcing and hygienic manufacturing to quality-conscious distribution and in-house digital marketing. With a growing portfolio comprising <strong>BanaKnows</strong>, <strong>Bumbee</strong> and <strong>Puffbee</strong>, we are building a diversified food-brand ecosystem designed for sustainable long-term growth.
+        Our integrated business model brings together every key stage of the food value chain from direct agricultural sourcing and responsible procurement to hygienic manufacturing, quality driven distribution and inhouse digital marketing.
+      </p>
+      <p>
+        With a growing portfolio of brands, including <strong>BanaKnows</strong>, <strong>BumBee</strong> and <strong>PuffBee</strong>, we are building a diversified food ecosystem focused on delivering quality products, strengthening consumer trust and creating meaningful growth opportunities.
+      </p>
+      <p>
+        At Baretos, we believe in building more than food brands. We are building a sustainable food business for the future.
       </p>
       {showLink && (
-        <a class="purpose-link" href="/about/">
-          <span>Learn more</span>
-          <Icon name="arrow-up-right" size={16} />
-        </a>
+        <div class="purpose-actions">
+          <a class="baretos-btn" href="/about/">
+            <span class="btn-label">Learn more</span>
+            <span class="btn-cap" aria-hidden="true">
+              <span class="btn-ring"><Icon name="chevron-right" size={15} /></span>
+            </span>
+          </a>
+        </div>
       )}
     </div>
 
@@ -76,25 +86,8 @@ const titleId = id ? `${id}-title` : 'purpose-hero-title';
     line-height: 1.72;
     color: var(--muted);
   }
-  .purpose-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  .purpose-actions {
     margin-top: 26px;
-    padding: 12px 24px;
-    border: 1.5px solid var(--leaf);
-    border-radius: 999px;
-    color: var(--leaf);
-    font-size: 14px;
-    font-weight: 650;
-    transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
-  }
-  .purpose-link:hover,
-  .purpose-link:focus-visible {
-    background: var(--leaf);
-    color: var(--cream);
-    transform: translateY(-1px);
-    text-decoration: none;
   }
 
   .purpose-visual {

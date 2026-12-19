@@ -1,79 +1,165 @@
 ---
 import Site from '../layouts/Site.astro';
+import Icon from '../../components/Icon.astro';
 import PurposeHero from '../../components/PurposeHero.astro';
 import WhyChooseUsHome from '../../components/WhyChooseUsHome.astro';
 import { ScrollHeroSequence } from '../../components/ScrollHeroSequence';
 import { OrbitSlider } from '../../components/ui/orbit-slider';
 import { featuredProducts } from '../data/catalog';
 import '../styles/showcase.css';
-const title = 'Baretos International | BanaKnows Kerala Banana Chips';
-const description = 'Discover BanaKnows banana chips, made with Kerala-grown Nendran bananas, and explore the snack ranges of Baretos International.';
+const processArt = '/assets/profile/crunch-still-life.webp';
+// Crop the four airborne chips from the same square artwork, measured on a 940px grid.
+const floatingChips = [
+  { x: 618, y: 24, width: 172, height: 140, duration: 6.8, delay: -1.3 },
+  { x: 508, y: 137, width: 214, height: 160, duration: 7.6, delay: -4.8 },
+  { x: 381, y: 245, width: 190, height: 170, duration: 8.2, delay: -2.4 },
+  { x: 544, y: 304, width: 136, height: 128, duration: 7.2, delay: -6.3 },
+];
+const title = 'Baretos International | BanaKnows Banana Chips & Bumbee Potato Chips';
+const description = 'Explore BanaKnows Kerala Nendran banana chips and Bumbee potato chips, two snack ranges from Baretos International.';
 ---
 <Site {title} {description}>
   <script is:inline>
-    if (window.location.hash && window.location.hash !== '#top') {
-      document.documentElement.classList.add('skip-preloader');
-    }
+    (function () {
+      var hasHash = Boolean(window.location.hash && window.location.hash !== '#top');
+      var sameOriginRef = false;
+      try {
+        sameOriginRef = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
+      } catch (e) {}
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var isReload = Boolean(navEntry && navEntry.type === 'reload');
+      var seenInSession = false;
+      try {
+        seenInSession = sessionStorage.getItem('baretos_seq_loaded') === '1';
+      } catch (e) {}
+      if (hasHash || (!isReload && (sameOriginRef || seenInSession))) {
+        document.documentElement.classList.add('skip-preloader');
+      }
+    })();
   </script>
   <ScrollHeroSequence client:load />
   <PurposeHero id="about" headingTag="h2" showLink />
   <section id="process" class="process" aria-labelledby="process-title">
-    <img class="process-art" src="/assets/profile/crunch-panorama.webp" width="1920" height="1080"
-      alt="" loading="lazy" decoding="async" />
+    <div class="process-art">
+      <img src={processArt} width="1254" height="1254"
+        alt="Round Nendran banana chips and ridged potato crisps floating above bananas, potatoes and green leaves." loading="lazy" decoding="async" />
+      {floatingChips.map(({ x, y, width, height, duration, delay }) => (
+        <span class="floating-chip" aria-hidden="true" style={{
+          left: `${100 * x / 940}%`, top: `${100 * y / 940}%`,
+          width: `${100 * width / 940}%`, height: `${100 * height / 940}%`,
+          backgroundImage: `url("${processArt}")`,
+          backgroundSize: `${94000 / width}% ${94000 / height}%`,
+          backgroundPosition: `${100 * x / (940 - width)}% ${100 * y / (940 - height)}%`,
+          animationDuration: `${duration}s`, animationDelay: `${delay}s`
+        }} />
+      ))}
+    </div>
     <div class="wrap process-layout">
       <div class="process-copy">
         <p class="eyebrow">What we do</p>
         <h2 id="process-title">The art of the<br/><em>perfect crunch.</em></h2>
         <dl>
-          <div><dt>Select</dt><dd>We choose Kerala-grown Nendran bananas for their maturity and firmness.</dd></div>
-          <div><dt>Prepare &amp; season</dt><dd>Careful preparation gives each chip its crunch. Seasoning brings out the character of each flavour.</dd></div>
-          <div><dt>Pack with care</dt><dd>Hygiene guides every step, from handling the fruit to packing the finished chips.</dd></div>
+          <div><dt>Select</dt><dd>Kerala-grown Nendran bananas give BanaKnows its distinctive bite. Potatoes are the starting point for Bumbee.</dd></div>
+          <div><dt>Prepare &amp; season</dt><dd>Classic Pink Salt lets the banana shine. Creamy Onion brings a savoury finish to our potato chips.</dd></div>
+          <div><dt>Pack with care</dt><dd>Hygiene guides every step, from handling the ingredients to packing the finished chips.</dd></div>
         </dl>
+        <div class="process-cta">
+          <a class="baretos-btn baretos-btn--gold" href="/products/">
+            <span class="btn-label">Explore our products</span>
+            <span class="btn-cap" aria-hidden="true">
+              <span class="btn-ring"><Icon name="shopping-bag" size={15} /></span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
   <WhyChooseUsHome />
   <section class="wrap discover" id="discover" aria-labelledby="discover-heading">
-    <div class="discover-head"><h2 id="discover-heading">Discover our <em>best.</em></h2></div>
     <OrbitSlider slides={featuredProducts} client:load />
   </section>
 </Site>
+<script>
+  const artwork = document.querySelector('.process-art');
+  if (artwork && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      artwork.classList.toggle('in-view', entry.isIntersecting);
+    });
+    observer.observe(artwork);
+  }
+</script>
 <style>
-  .process .eyebrow,.discover-head em {color:var(--spice)}
   .process {
+    --process-ground:#003522;
     position:relative;isolation:isolate;display:grid;align-items:center;
-    min-height:100svh;width:100%;aspect-ratio:16 / 9;background:#f5eedb;
+    width:100%;min-height:max(100svh,56.25vw);background:var(--process-ground);
+    color:#fcf8ee;
   }
-  .process-art {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:65% center}
-  .process-layout {padding-block:clamp(48px,5vw,94px)}
-  .process-copy {width:min(43%,580px);color:var(--forest)}
-  .process-copy h2 {font-size:clamp(54px,5.8vw,104px);line-height:.98;margin:16px 0 28px;color:inherit}
+  .process-art {
+    position:absolute;left:0;top:50%;transform:translateY(-50%);pointer-events:none;
+    width:56.25%;height:auto;
+    mask-image:
+      linear-gradient(to right,black 70%,#000f 75%,#000e 80%,#000a 86%,#0004 92%,transparent 98%),
+      linear-gradient(to bottom,transparent,#0009 2%,black 4% 93%,#0007 97%,transparent);
+    mask-composite:intersect;
+  }
+  .process-art img {display:block;width:100%;height:auto}
+  .floating-chip {display:none}
+  @media (prefers-reduced-motion:no-preference) {
+    .floating-chip {
+      display:block;position:absolute;pointer-events:none;
+      animation-name:chip-float;
+      animation-timing-function:ease-in-out;
+      animation-iteration-count:infinite;
+      animation-play-state:paused;
+    }
+    .process-art.in-view .floating-chip {animation-play-state:running}
+    /* Leave the nearby leaves, crumbs and neighbouring chips in the still layer. */
+    .floating-chip:nth-of-type(1) {clip-path:ellipse(48% 46% at 49% 50%)}
+    .floating-chip:nth-of-type(2) {clip-path:polygon(0 66%,12% 32%,34% 8%,63% 2%,91% 12%,100% 39%,76% 73%,35% 100%,13% 97%,3% 83%)}
+    .floating-chip:nth-of-type(3) {clip-path:polygon(0 40%,16% 10%,45% 0,71% 7%,92% 29%,100% 59%,86% 92%,55% 100%,20% 88%,0 65%)}
+    .floating-chip:nth-of-type(4) {clip-path:polygon(0 75%,20% 41%,59% 8%,90% 0,100% 27%,77% 65%,33% 100%,0 98%)}
+    @keyframes chip-float {
+      0%,100% {transform:translateY(2.25%) rotate(-0.85deg)}
+      50% {transform:translateY(-2.25%) rotate(0.85deg)}
+    }
+  }
+  .process-layout {padding-block:clamp(64px,6vw,104px)}
+  .process-copy {position:relative;width:min(43%,580px);margin-left:57%}
+  .process .eyebrow {color:#f3d980}
+  .process-copy h2 {
+    font-size:clamp(58px,6.1vw,108px);line-height:.95;
+    margin:16px 0 clamp(28px,3vw,48px);color:inherit;
+  }
+  .process-copy h2 em {color:#f3d980}
   .process dl {margin:0}
-  .process dl div {display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:14px;padding-block:14px;border-top:1px solid #32523e40}
-  .process dt {font-weight:650;color:var(--forest)}
-  .process dd {margin:0;font-size:clamp(14px,1.15vw,18px);line-height:1.5;color:#304136}
-  @media(max-aspect-ratio:6/5) {
-    .process {aspect-ratio:auto;align-items:end}
-    .process-art {height:100%;object-fit:cover;object-position:80% top}
-    .process::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,transparent 0%,#f5eedbd1 33%,#f5eedbf7 49%,#f5eedb 90%)}
-    .process-layout {padding-block:clamp(220px,37svh,510px) 36px}
-    .process-copy {width:min(100%,570px)}
-    .process-copy h2 {font-size:clamp(48px,8vw,70px);margin:10px 0 20px}
-    .process dl div {padding-block:11px}
+  .process-cta {margin-top:26px}
+  .process dl div {
+    display:grid;grid-template-columns:minmax(94px,27%) 1fr;
+    gap:16px;padding-block:15px;border-top:1px solid #f8efd33d;
   }
-  dl {margin:20px 0 0}
-  dt {color:var(--leaf);font-weight:650}
-  dd {margin:4px 0 14px}
+  .process dt {font-weight:650;color:#fcf8ee}
+  .process dd {margin:0;font-size:clamp(15px,1.1vw,18px);line-height:1.55;color:#e1ebdb}
+  @media(max-width:900px) {
+    .process {aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+    .process-art {
+      position:relative;inset:auto;transform:none;width:min(100%,540px);align-self:center;
+      mask-image:
+        linear-gradient(to right,black 79%,transparent),
+        linear-gradient(to bottom,transparent,black 4% 90%,#000b 94%,transparent);
+    }
+    .process-layout {padding:4px 0 clamp(40px,8vw,64px)}
+    .process-copy {width:min(100%,590px);margin-inline:auto}
+    .process-copy h2 {font-size:clamp(54px,9vw,76px);margin:12px 0 28px}
+  }
+  @media(min-width:541px) and (max-width:900px) {
+    .process-art {align-self:flex-start;width:65%}
+  }
   .discover {display:flex;flex-direction:column;justify-content:center;min-height:100svh;margin-block:0;padding-block:clamp(22px,3vw,48px);gap:20px}
-  .discover-head {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .discover-head h2 {font-size:clamp(50px,5.8vw,92px);line-height:1.02}
   .discover :global(.showcase) {height:calc(100svh - clamp(145px,13vw,205px))}
   @media(max-width:700px){
-    .process {min-height:auto}
-    .process-layout {padding-block:clamp(160px,30svh,240px) 40px}
     .discover {min-height:auto;padding-block:clamp(36px,6vw,56px)}
     .discover :global(.showcase) {height:clamp(480px,72svh,620px)}
-    .discover-head h2{font-size:clamp(40px,10vw,52px)}
   }
   @media(max-width:480px){
     .process dl div {grid-template-columns:1fr;gap:4px}

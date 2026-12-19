@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDownIcon, ArrowUpRightIcon } from './ui/icons';
+import { ArrowDownIcon, ChevronRightIcon } from './ui/icons';
 import { SequencePreloader } from './SequencePreloader';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,13 +21,13 @@ const STORY_BEATS = [
     exit: 0.22
   },
   {
-    eyebrow: '100% Nendran & Real Potatoes',
+    eyebrow: 'Nendran bananas & potatoes',
     headline: 'Sliced thin. Crafted with care.',
     enter: 0.27,
     exit: 0.48
   },
   {
-    eyebrow: 'Zero Palm Oil · Zero Trans Fat',
+    eyebrow: 'BanaKnows · Zero palm oil · Zero trans fat',
     headline: 'Every bite, pure crunch.',
     enter: 0.53,
     exit: 0.74
@@ -61,9 +61,9 @@ export function ScrollHeroSequence() {
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const mobilePortrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-    const hasTargetHash =
-      document.documentElement.classList.contains('skip-preloader') ||
-      (Boolean(window.location.hash) && window.location.hash !== '#top');
+    const hasTargetHash = Boolean(window.location.hash) && window.location.hash !== '#top';
+    const skipPreloader =
+      hasTargetHash || document.documentElement.classList.contains('skip-preloader');
     const images: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
     let currentTargetFrame = motionQuery.matches ? TOTAL_FRAMES - 1 : 0;
     let lastDrawnActual = -1;
@@ -187,12 +187,12 @@ export function ScrollHeroSequence() {
 
     preloadSequence();
 
-    if (hasTargetHash) {
+    if (skipPreloader) {
       setShowPreloader(false);
     }
 
     let progressRaf = 0;
-    if (!motionQuery.matches && !hasTargetHash) {
+    if (!motionQuery.matches && !skipPreloader) {
       const tickProgress = () => {
         if (cancelled) return;
         const elapsed = performance.now() - startTime;
@@ -202,6 +202,9 @@ export function ScrollHeroSequence() {
         setLoadProgress(prev => (combinedPct > prev ? combinedPct : prev));
 
         if (elapsed >= MIN_PRELOADER_MS && (allLoaded || elapsed >= MAX_WAIT_MS)) {
+          try {
+            sessionStorage.setItem('baretos_seq_loaded', '1');
+          } catch {}
           setLoadProgress(100);
           setPreloaderReady(true);
           return;
@@ -231,6 +234,7 @@ export function ScrollHeroSequence() {
     }
 
     const mm = gsap.matchMedia();
+    let activeTrigger: ScrollTrigger | undefined;
     const frameFromProgress = (progress: number) => {
       const t = Math.min(1, Math.max(0, progress / 0.8));
       return Math.round(t * (TOTAL_FRAMES - 1));
@@ -260,6 +264,7 @@ export function ScrollHeroSequence() {
             }
           }
         });
+        activeTrigger = tl.scrollTrigger;
 
         // Keep total timeline duration 1.0 aligned with progress 0 -> 1
         tl.to({}, { duration: 0.8 }, 0);
@@ -346,6 +351,16 @@ export function ScrollHeroSequence() {
           target.scrollIntoView({ behavior: 'auto' });
         }
       });
+    } else if (skipPreloader) {
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        if (activeTrigger) {
+          const endPos = activeTrigger.start + (activeTrigger.end - activeTrigger.start) * 0.96;
+          window.scrollTo(0, endPos);
+          ScrollTrigger.update();
+        }
+        renderFrame(TOTAL_FRAMES - 1, true);
+      });
     }
 
     return () => {
@@ -402,9 +417,13 @@ export function ScrollHeroSequence() {
             height="148"
           />
           <p className="seq-tagline">Rooted in Kerala. Crafted for the World.</p>
-          <a className="seq-cta" href="#discover">
-            <span>Explore Our Ranges</span>
-            <ArrowUpRightIcon size={16} />
+          <a className="baretos-btn baretos-btn--gold" href="#discover">
+            <span className="btn-label">Explore Our Ranges</span>
+            <span className="btn-cap" aria-hidden="true">
+              <span className="btn-ring">
+                <ChevronRightIcon size={15} />
+              </span>
+            </span>
           </a>
         </div>
       </div>

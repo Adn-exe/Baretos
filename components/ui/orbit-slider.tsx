@@ -40,7 +40,17 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
 
   if (!slides.length) return null;
   const slide = slides[current];
-  return <section ref={host} className="showcase relative isolate overflow-hidden" aria-label="BanaKnows flavours" aria-roledescription="carousel"
+  const headingStyle = {
+    '--flavour': slide.showcase.accent,
+    '--previous-flavour': previous === null ? undefined : slides[previous].showcase.accent
+  } as CSSProperties;
+  return <>
+    <div className="discover-head">
+      <h2 id="discover-heading">Discover our{' '}
+        <em key={slide.file} className={previous === null ? undefined : 'filling'} style={headingStyle}>best.</em>
+      </h2>
+    </div>
+    <section ref={host} className="showcase relative isolate overflow-hidden" aria-label="BanaKnows flavours" aria-roledescription="carousel"
     onKeyDown={event => {
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -104,5 +114,6 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
     <span className="sr-only" aria-live="polite" aria-atomic="true">
       {slide.brand} {slide.name}. {slide.showcase.badge}. {slide.showcase.tagline}
     </span>
-  </section>;
+    </section>
+  </>;
 }

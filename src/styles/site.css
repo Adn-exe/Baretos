@@ -133,3 +133,98 @@ h2 { font-size: clamp(42px, 4.8vw, 74px); line-height: 1.08; color: var(--leaf) 
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior:auto}
 }
+
+/* Reference-inspired Pill-Cap Buttons */
+.baretos-btn {
+  --btn-grad: linear-gradient(110deg, #005e32 0%, #0d7c46 100%);
+  --btn-text: var(--cream);
+  --btn-cap-bg: #ffffff;
+  --btn-accent: #005e32;
+  --btn-shadow: 0 10px 24px rgba(0, 62, 33, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 0 0 24px;
+  border: 0;
+  border-radius: 999px 0 999px 999px;
+  background: var(--btn-grad);
+  color: var(--btn-text);
+  font: 700 12px/1 var(--body);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease;
+}
+.baretos-btn:hover,
+.baretos-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 62, 33, 0.28);
+  filter: brightness(1.04);
+  text-decoration: none;
+}
+.baretos-btn .btn-label {
+  padding-block: 14px;
+}
+.baretos-btn .btn-cap {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 7px 10px 7px 12px;
+  background: var(--btn-cap-bg);
+  color: var(--btn-accent);
+  border-radius: 999px 0 999px 999px;
+  box-shadow: -4px 0 14px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+.baretos-btn .btn-ring {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.8px solid currentColor;
+  display: grid;
+  place-items: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease, color 0.24s ease;
+}
+.baretos-btn:hover .btn-ring,
+.baretos-btn:focus-visible .btn-ring {
+  transform: scale(1.08);
+  background: var(--btn-accent);
+  color: #ffffff;
+}
+.baretos-btn--gold {
+  --btn-grad: linear-gradient(110deg, #fde300 0%, #f4be00 100%);
+  --btn-text: var(--leaf);
+  --btn-cap-bg: #ffffff;
+  --btn-accent: #005e32;
+  --btn-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.baretos-btn--spice {
+  --btn-grad: linear-gradient(110deg, #cf3f20 0%, #eb6b2b 100%);
+  --btn-text: var(--cream);
+  --btn-cap-bg: #ffffff;
+  --btn-accent: #cf3f20;
+  --btn-shadow: 0 10px 24px rgba(207, 63, 32, 0.24);
+}
+.baretos-btn--forest {
+  --btn-grad: linear-gradient(110deg, #1b3826 0%, #0d2215 100%);
+  --btn-text: var(--cream);
+  --btn-cap-bg: var(--cream);
+  --btn-accent: #0d2215;
+  --btn-shadow: 0 10px 24px rgba(13, 34, 21, 0.22);
+}
+@media (max-width: 480px) {
+  .baretos-btn--mobile-full {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .baretos-btn,
+  .baretos-btn .btn-ring {
+    transition: none;
+  }
+}

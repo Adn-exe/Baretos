@@ -38,6 +38,7 @@
     "flavourProfile": "Delicate · Savoury · Balanced · Classic",
     "showcase": {
       "order": 5,
+      "accent": "#bc486b",
       "badge": "Authentic Taste",
       "tagline": "Pure simplicity. Beautifully balanced."
     }
@@ -54,6 +55,7 @@
     "flavourProfile": "Peppery · Spicy · Savoury · Adventurous",
     "showcase": {
       "order": 1,
+      "accent": "#16763e",
       "badge": "Product Hero",
       "tagline": "Turn up the heat. Keep the crunch."
     }
@@ -70,6 +72,7 @@
     "flavourProfile": "Zesty · Tangy · Spicy · Vibrant",
     "showcase": {
       "order": 2,
+      "accent": "#718012",
       "badge": "Chef’s Choice",
       "tagline": "A zesty spark. A fiery finish."
     }
@@ -86,6 +89,7 @@
     "flavourProfile": "Fiery · Spicy · Savoury · Bold",
     "showcase": {
       "order": 4,
+      "accent": "#c65012",
       "badge": "Spicy Lovers",
       "tagline": "A fiery kick. An irresistible crunch."
     }
@@ -102,6 +106,7 @@
     "flavourProfile": "Tangy · Savoury · Bold · Flavourful",
     "showcase": {
       "order": 3,
+      "accent": "#c02c30",
       "badge": "People’s Favorite",
       "tagline": "A little tang. A lot of character."
     }

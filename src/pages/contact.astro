@@ -159,9 +159,11 @@ import Icon from '../../components/Icon.astro';
             <span class="field-error" id="message-error">Please tell us a little about your enquiry.</span>
           </div>
 
-          <button class="submit-btn" type="submit">
-            <span>Send enquiry</span>
-            <Icon name="arrow-up-right" size={17} class="arrow" />
+          <button class="baretos-btn baretos-btn--mobile-full submit-btn-wrap" type="submit">
+            <span class="btn-label">Send enquiry</span>
+            <span class="btn-cap" aria-hidden="true">
+              <span class="btn-ring"><Icon name="send" size={14} /></span>
+            </span>
           </button>
 
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
