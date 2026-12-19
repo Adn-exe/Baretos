@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { packImage as imagePath, type FeaturedProduct as Product } from '@/src/data/catalog';
 import { ArrowUpRightIcon } from './icons';
@@ -21,9 +21,21 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
   const [previous, setPrevious] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const [origin, setOrigin] = useState('88% 88%');
+  const [paused, setPaused] = useState(false);
   const request = useRef(0);
   const touch = useRef<[number, number] | null>(null);
   const host = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (slides.length <= 1 || paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const timer = window.setInterval(() => {
+      void select(current + 1);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [current, paused, slides.length]);
 
   async function select(next: number, point = '88% 88%') {
     const ticket = ++request.current;
@@ -51,6 +63,10 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
       </h2>
     </div>
     <section ref={host} className="showcase relative isolate overflow-hidden" aria-label="BanaKnows flavours" aria-roledescription="carousel"
+    onMouseEnter={() => setPaused(true)}
+    onMouseLeave={() => setPaused(false)}
+    onFocusCapture={() => setPaused(true)}
+    onBlurCapture={() => setPaused(false)}
     onKeyDown={event => {
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
