@@ -9,28 +9,28 @@ gsap.registerPlugin(ScrollTrigger);
 const TOTAL_FRAMES = 241;
 const MIN_PRELOADER_MS = 4200;
 const MAX_WAIT_MS = 6800;
-const SEQUENCE_VERSION = '20261217';
+const SEQUENCE_VERSION = '20261219';
 const frameUrl = (index: number, mobilePortrait: boolean) =>
   `/${mobilePortrait ? 'assets/hero-sequence-mobile' : 'assets/hero-sequence'}/frame-${String(index + 1).padStart(3, '0')}.webp?v=${SEQUENCE_VERSION}`;
 
 const STORY_BEATS = [
   {
-    eyebrow: 'Kerala · Sunrise',
-    headline: 'Born in the heart of Kerala.',
+    eyebrow: 'Kerala · Harvest Morning',
+    headline: 'Grown in fertile Kerala soil.',
     enter: 0.02,
-    exit: 0.22
+    exit: 0.16
   },
   {
-    eyebrow: 'Nendran bananas & potatoes',
-    headline: 'Sliced thin. Crafted with care.',
-    enter: 0.27,
-    exit: 0.48
+    eyebrow: 'Direct Farm Sourcing',
+    headline: 'Hand-picked at peak maturity.',
+    enter: 0.21,
+    exit: 0.39
   },
   {
-    eyebrow: 'BanaKnows · Zero palm oil · Zero trans fat',
-    headline: 'Every bite, pure crunch.',
-    enter: 0.53,
-    exit: 0.74
+    eyebrow: 'Nature’s Finest Pair',
+    headline: 'Pure ingredients. Honest craft.',
+    enter: 0.44,
+    exit: 0.63
   }
 ];
 
@@ -41,6 +41,9 @@ export function ScrollHeroSequence() {
   const scrimRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
+  const packsRef = useRef<HTMLDivElement>(null);
+  const bumbeeRef = useRef<HTMLElement>(null);
+  const banaknowsRef = useRef<HTMLElement>(null);
   const beatRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [showPreloader, setShowPreloader] = useState(true);
   const [loadProgress, setLoadProgress] = useState(0);
@@ -223,6 +226,8 @@ export function ScrollHeroSequence() {
       setShowPreloader(false);
       if (scrimRef.current) scrimRef.current.style.opacity = '0.58';
       if (cueRef.current) cueRef.current.style.display = 'none';
+      if (bumbeeRef.current) bumbeeRef.current.style.opacity = '1';
+      if (banaknowsRef.current) banaknowsRef.current.style.opacity = '1';
       if (logoRef.current) {
         logoRef.current.style.opacity = '1';
         logoRef.current.style.transform = 'none';
@@ -252,8 +257,8 @@ export function ScrollHeroSequence() {
             trigger: section,
             pin: stage,
             start: 'top top',
-            end: isMobile ? '+=180%' : '+=300%',
-            scrub: isMobile ? 0.45 : 0.55,
+            end: isMobile ? '+=200%' : '+=340%',
+            scrub: isMobile ? 0.85 : 1.0,
             anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: self => {
@@ -337,6 +342,32 @@ export function ScrollHeroSequence() {
           );
         }
 
+        if (bumbeeRef.current) {
+          tl.fromTo(
+            bumbeeRef.current,
+            { opacity: 0, x: -32, y: -44, scale: 0.24, rotation: -14 },
+            { opacity: 1, x: -10, y: -88, scale: 0.86, rotation: 5, ease: 'power2.out', duration: 0.06 },
+            0.68
+          ).to(
+            bumbeeRef.current,
+            { x: 0, y: 0, scale: 1, rotation: 0, ease: 'back.out(1.4)', duration: 0.06 },
+            0.74
+          );
+        }
+
+        if (banaknowsRef.current) {
+          tl.fromTo(
+            banaknowsRef.current,
+            { opacity: 0, x: -24, y: -48, scale: 0.24, rotation: 14 },
+            { opacity: 1, x: -8, y: -92, scale: 0.86, rotation: -5, ease: 'power2.out', duration: 0.06 },
+            0.7
+          ).to(
+            banaknowsRef.current,
+            { x: 0, y: 0, scale: 1, rotation: 0, ease: 'back.out(1.4)', duration: 0.06 },
+            0.76
+          );
+        }
+
         // Gentle breathing hold on the branded end frame before unpinning
         tl.to({}, { duration: 0.04 }, 0.96);
       }
@@ -384,6 +415,28 @@ export function ScrollHeroSequence() {
       <div ref={stageRef} className="seq-stage">
         <canvas ref={canvasRef} className="seq-canvas" />
         <div className="seq-story-grad" aria-hidden="true" />
+        <div ref={packsRef} className="seq-packs" aria-hidden="true">
+          <figure ref={bumbeeRef} className="seq-pack-item seq-pack-bumbee">
+            <img
+              src="/assets/bumbee-creamyonion.webp"
+              alt=""
+              width="360"
+              height="480"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+          <figure ref={banaknowsRef} className="seq-pack-item seq-pack-banaknows">
+            <img
+              src="/assets/jalapeno-01.webp"
+              alt=""
+              width="360"
+              height="480"
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+        </div>
         <div ref={scrimRef} className="seq-scrim" aria-hidden="true" />
 
         <div className="seq-story" aria-hidden="true">
