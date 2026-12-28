@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const TOTAL_FRAMES = 241;
 const MIN_PRELOADER_MS = 4200;
 const MAX_WAIT_MS = 6800;
-const SEQUENCE_VERSION = '20261219';
+const SEQUENCE_VERSION = '20261219-nendran';
 const frameUrl = (index: number, mobilePortrait: boolean) =>
   `/${mobilePortrait ? 'assets/hero-sequence-mobile' : 'assets/hero-sequence'}/frame-${String(index + 1).padStart(3, '0')}.webp?v=${SEQUENCE_VERSION}`;
 

@@ -7,7 +7,7 @@ import { ScrollHeroSequence } from '../../components/ScrollHeroSequence';
 import { OrbitSlider } from '../../components/ui/orbit-slider';
 import { featuredProducts } from '../data/catalog';
 import '../styles/showcase.css';
-const processArt = '/assets/profile/crunch-still-life.webp';
+const processArt = '/assets/profile/crunch-still-life.webp?v=green';
 // Crop the four airborne chips from the same square artwork, measured on a 940px grid.
 const floatingChips = [
   { x: 618, y: 24, width: 172, height: 140, duration: 6.8, delay: -1.3 },
@@ -42,7 +42,7 @@ const description = 'Explore BanaKnows Kerala Nendran banana chips and Bumbee po
   <section id="process" class="process" aria-labelledby="process-title">
     <div class="process-art">
       <img src={processArt} width="1254" height="1254"
-        alt="Round Nendran banana chips and ridged potato crisps floating above bananas, potatoes and green leaves." loading="lazy" decoding="async" />
+        alt="Golden banana chips and ridged potato crisps floating above raw green Nendran bananas and potatoes." loading="lazy" decoding="async" />
       {floatingChips.map(({ x, y, width, height, duration, delay }) => (
         <span class="floating-chip" aria-hidden="true" style={{
           left: `${100 * x / 940}%`, top: `${100 * y / 940}%`,
