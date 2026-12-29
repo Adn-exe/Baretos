@@ -27,6 +27,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .pack-surface {animation:packet-drift 7s ease-in-out infinite}
+  .showcase[data-visible="false"] .pack-surface,
   .scene[aria-hidden="true"] .pack-surface {animation-play-state:paused}
   .entering .pack-surface {animation-delay:.95s}
 }

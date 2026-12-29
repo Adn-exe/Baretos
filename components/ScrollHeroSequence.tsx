@@ -2,17 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownIcon, ChevronRightIcon } from './ui/icons';
+import { COLUMNS, ROWS, SHEET_SIZE, SHEET_COUNT, TOTAL_FRAMES, framePath } from '../src/data/sequence';
 import { SequencePreloader } from './SequencePreloader';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TOTAL_FRAMES = 241;
-const MIN_PRELOADER_MS = 4200;
-const MAX_WAIT_MS = 6800;
+const MIN_PRELOADER_MS = 1700;
+const MAX_WAIT_MS = 3500;
+const MAX_PENDING = 6;
+const LOOKAHEAD = 24;
+const OPENING_FRAMES = 12;
 const SEQUENCE_VERSION = '20261219-nendran';
-const frameUrl = (index: number, mobilePortrait: boolean) =>
-  `/${mobilePortrait ? 'assets/hero-sequence-mobile' : 'assets/hero-sequence'}/frame-${String(index + 1).padStart(3, '0')}.webp?v=${SEQUENCE_VERSION}`;
-
 const STORY_BEATS = [
   {
     eyebrow: 'Kerala · Harvest Morning',
@@ -67,144 +67,165 @@ export function ScrollHeroSequence() {
     const hasTargetHash = Boolean(window.location.hash) && window.location.hash !== '#top';
     const skipPreloader =
       hasTargetHash || document.documentElement.classList.contains('skip-preloader');
-    const images: (HTMLImageElement | null)[] = new Array(TOTAL_FRAMES).fill(null);
-    let currentTargetFrame = motionQuery.matches ? TOTAL_FRAMES - 1 : 0;
-    let lastDrawnActual = -1;
-    let cancelled = false;
-    let loadedCount = 0;
-    let allLoaded = false;
+    const last = TOTAL_FRAMES - 1;
+    // Keep compressed bytes for reverse scrolling, but only a small decoded window.
+    const sources = new Map<number, Blob>();
+    const images = new Map<number, ImageBitmap | HTMLImageElement>();
+    const controller = new AbortController();
+    const previews = new Map<number, HTMLImageElement>();
+    const inFlight = new Set<number>();
     const startTime = performance.now();
+    let target = motionQuery.matches || skipPreloader ? last : 0;
+    let drawn = -1;
+    let fullQuality = false;
+    let direction = 1;
+    let cancelled = false;
+    let pending = 0;
+    let paintId = 0;
+    let progressTimer = 0;
+    let restoringPosition = skipPreloader;
 
-    const drawCover = (img: HTMLImageElement) => {
-      const cssW = stage.clientWidth || window.innerWidth;
-      const cssH = stage.clientHeight || window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, cssW < cssH ? 1.5 : 2);
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
-      if (!iw || !ih) return;
+    // The CSS cover crop scales native pixels without allocating a retina-sized canvas.
+    canvas.width = mobilePortrait ? 540 : 1280;
+    canvas.height = mobilePortrait ? 960 : 720;
 
-      const targetW = Math.round(cssW * dpr);
-      const targetH = Math.round(cssH * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
+    const paint = () => {
+      paintId = 0;
+      const frame = images.get(target);
+      const preview = previews.get(Math.floor(target / SHEET_SIZE));
+      if (frame) {
+        ctx.drawImage(frame, 0, 0);
+        fullQuality = true;
+      } else if (preview) {
+        const tile = target % SHEET_SIZE;
+        const w = preview.naturalWidth / COLUMNS;
+        const h = preview.naturalHeight / ROWS;
+        ctx.drawImage(preview, tile % COLUMNS * w, Math.floor(tile / COLUMNS) * h,
+          w, h, 0, 0, canvas.width, canvas.height);
+        fullQuality = false;
+      } else {
+        return;
       }
-
-      const scale = Math.max(targetW / iw, targetH / ih);
-      const drawW = iw * scale;
-      const drawH = ih * scale;
-      const dx = (targetW - drawW) * 0.5;
-      const dy = (targetH - drawH) * 0.5;
-
-      ctx.fillStyle = '#140c02';
-      ctx.fillRect(0, 0, targetW, targetH);
-
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, dx, dy, drawW, drawH);
+      drawn = target;
     };
 
-    const findBestLoaded = (target: number): number => {
-      const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, target));
-      const direct = images[clamped];
-      if (direct && direct.complete && direct.naturalWidth > 0) return clamped;
-
-      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
-        const prev = clamped - offset;
-        if (prev >= 0) {
-          const img = images[prev];
-          if (img && img.complete && img.naturalWidth > 0) return prev;
-        }
-        const next = clamped + offset;
-        if (next < TOTAL_FRAMES) {
-          const img = images[next];
-          if (img && img.complete && img.naturalWidth > 0) return next;
-        }
-      }
-      return -1;
+    const schedulePaint = () => {
+      if (!paintId && (drawn !== target || !fullQuality)) paintId = requestAnimationFrame(paint);
     };
 
-    const renderFrame = (target: number, force = false) => {
-      currentTargetFrame = target;
-      const best = findBestLoaded(target);
-      if (best === -1) return;
-      if (!force && best === lastDrawnActual) return;
-      const img = images[best];
-      if (!img) return;
-      drawCover(img);
-      lastDrawnActual = best;
-    };
-
-    const loadSingle = (idx: number, highPriority = false): Promise<void> =>
-      new Promise(resolve => {
-        if (cancelled || images[idx]) {
-          resolve();
-          return;
-        }
-        const img = new Image();
-        if (highPriority) {
-          img.fetchPriority = 'high';
-        }
-        img.decoding = 'async';
-        img.onload = () => {
-          loadedCount += 1;
-          if (!cancelled) {
-            if (idx === currentTargetFrame || lastDrawnActual === -1) {
-              renderFrame(currentTargetFrame, true);
-            }
-          }
-          resolve();
-        };
-        img.onerror = () => {
-          loadedCount += 1;
-          resolve();
-        };
-        images[idx] = img;
-        img.src = frameUrl(idx, mobilePortrait);
-      });
-
-    // Progressive preload: frame 0 + last frame immediately, then 4x keyframes, then fill-in
-    const preloadSequence = async () => {
-      await Promise.all([loadSingle(0, true), loadSingle(TOTAL_FRAMES - 1, true)]);
-      if (cancelled || motionQuery.matches) return;
-
-      const keyframes: number[] = [];
-      const rest: number[] = [];
-      for (let i = 1; i < TOTAL_FRAMES - 1; i++) {
-        if (i % 4 === 0) keyframes.push(i);
-        else rest.push(i);
-      }
-
-      const loadInBatches = async (indices: number[], batchSize: number) => {
-        for (let i = 0; i < indices.length; i += batchSize) {
+    let previewsStarted = false;
+    const preloadPreviews = async () => {
+      if (previewsStarted) return;
+      previewsStarted = true;
+      const format = mobilePortrait ? 'portrait' : 'landscape';
+      for (let i = 0; i < SHEET_COUNT && !cancelled; i++) {
+        const image = new Image();
+        image.src = `/sequence/${format}-${i}.webp?v=${SEQUENCE_VERSION}`;
+        try {
+          await image.decode();
           if (cancelled) return;
-          const chunk = indices.slice(i, i + batchSize);
-          await Promise.all(chunk.map(idx => loadSingle(idx)));
+          previews.set(i, image);
+          if (Math.floor(target / SHEET_SIZE) === i) schedulePaint();
+        } catch {
+          // Individual full-size frames still work if the preview request fails.
         }
-      };
-
-      await loadInBatches(keyframes, 8);
-      await loadInBatches(rest, 10);
-      allLoaded = true;
+      }
     };
 
-    preloadSequence();
+    const decodeFrame = async (index: number) => {
+      const url = framePath(index, mobilePortrait) + '?v=' + SEQUENCE_VERSION;
+      if (!window.createImageBitmap) {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        return image;
+      }
+      let blob = sources.get(index);
+      if (!blob) {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error('Missing hero frame ' + index);
+        blob = await response.blob();
+        sources.set(index, blob);
+      }
+      return createImageBitmap(blob);
+    };
+
+    const release = (image: ImageBitmap | HTMLImageElement) => {
+      if ('close' in image) image.close();
+    };
+
+    let queue: number[] = [];
+    const pump = () => {
+      while (!cancelled && pending < MAX_PENDING && queue.length) {
+        const index = queue.shift()!;
+        if (images.has(index) || inFlight.has(index)) continue;
+        inFlight.add(index);
+        pending++;
+        decodeFrame(index).then(image => {
+          if (cancelled || (index !== last && Math.abs(index - target) > LOOKAHEAD)) {
+            release(image);
+            return;
+          }
+          images.set(index, image);
+          if (index === target) schedulePaint();
+        }).catch(() => {
+          // Leave the preview visible and allow a later scroll to retry.
+          sources.delete(index);
+        }).finally(() => {
+          inFlight.delete(index);
+          pending--;
+          pump();
+        });
+      }
+    };
+
+    function renderFrame(index: number, force = false) {
+      if (cancelled || restoringPosition || (!force && index === target)) return;
+      if (index !== target) direction = index > target ? 1 : -1;
+      target = index;
+      schedulePaint();
+      for (const [key, image] of images) {
+        if (key !== last && Math.abs(key - target) > LOOKAHEAD) {
+          images.delete(key);
+          release(image);
+        }
+      }
+      queue = [target];
+      if (target !== last) {
+        void preloadPreviews();
+        const distanceLimit = target === 0 ? OPENING_FRAMES - 1 : LOOKAHEAD;
+        for (let distance = 1; distance <= distanceLimit; distance++) {
+          const ahead = target + distance * direction;
+          const behind = target - distance * direction;
+          if (ahead >= 0 && ahead <= last) queue.push(ahead);
+          if (distance <= 6 && behind >= 0 && behind <= last) queue.push(behind);
+        }
+      }
+      pump();
+    }
+
+    queue = [target, last];
+    pump();
+    renderFrame(target, true);
+
+    const cleanup = () => {
+      cancelled = true;
+      cancelAnimationFrame(paintId);
+      window.clearTimeout(progressTimer);
+      controller.abort();
+      images.forEach(release);
+      images.clear();
+      previews.clear();
+      sources.clear();
+    };
 
     if (skipPreloader) {
       setShowPreloader(false);
-    }
-
-    let progressRaf = 0;
-    if (!motionQuery.matches && !skipPreloader) {
+    } else if (!motionQuery.matches) {
       const tickProgress = () => {
-        if (cancelled) return;
         const elapsed = performance.now() - startTime;
-        const timeFraction = Math.min(1, elapsed / MIN_PRELOADER_MS);
-        const frameFraction = loadedCount / TOTAL_FRAMES;
-        const combinedPct = Math.round(Math.min(timeFraction, Math.max(frameFraction, 0.08)) * 100);
-        setLoadProgress(prev => (combinedPct > prev ? combinedPct : prev));
-
-        if (elapsed >= MIN_PRELOADER_MS && (allLoaded || elapsed >= MAX_WAIT_MS)) {
+        const progress = Math.min(elapsed / MIN_PRELOADER_MS, (images.size + previews.size) / (OPENING_FRAMES + 1 + SHEET_COUNT));
+        if (progress >= 1 || elapsed >= MAX_WAIT_MS) {
           try {
             sessionStorage.setItem('baretos_seq_loaded', '1');
           } catch {}
@@ -212,15 +233,11 @@ export function ScrollHeroSequence() {
           setPreloaderReady(true);
           return;
         }
-        progressRaf = requestAnimationFrame(tickProgress);
+        setLoadProgress(Math.floor(progress * 100));
+        progressTimer = window.setTimeout(tickProgress, 60);
       };
-      progressRaf = requestAnimationFrame(tickProgress);
+      tickProgress();
     }
-
-    const ro = new ResizeObserver(() => {
-      renderFrame(currentTargetFrame, true);
-    });
-    ro.observe(stage);
 
     if (motionQuery.matches) {
       setShowPreloader(false);
@@ -232,13 +249,11 @@ export function ScrollHeroSequence() {
         logoRef.current.style.opacity = '1';
         logoRef.current.style.transform = 'none';
       }
-      return () => {
-        cancelled = true;
-        ro.disconnect();
-      };
+      return cleanup;
     }
 
     const mm = gsap.matchMedia();
+    let restoreId = 0;
     let activeTrigger: ScrollTrigger | undefined;
     const frameFromProgress = (progress: number) => {
       const t = Math.min(1, Math.max(0, progress / 0.8));
@@ -374,30 +389,35 @@ export function ScrollHeroSequence() {
     );
 
     if (hasTargetHash) {
-      requestAnimationFrame(() => {
+      restoreId = requestAnimationFrame(() => {
+        if (cancelled) return;
         ScrollTrigger.refresh();
         const targetId = window.location.hash.slice(1);
         const target = targetId ? document.getElementById(targetId) : null;
         if (target) {
-          target.scrollIntoView({ behavior: 'auto' });
+          target.scrollIntoView({ behavior: 'instant' });
         }
+        ScrollTrigger.update();
+        restoringPosition = false;
+        renderFrame(frameFromProgress(activeTrigger?.progress ?? 0), true);
       });
     } else if (skipPreloader) {
-      requestAnimationFrame(() => {
+      restoreId = requestAnimationFrame(() => {
+        if (cancelled) return;
         ScrollTrigger.refresh();
         if (activeTrigger) {
           const endPos = activeTrigger.start + (activeTrigger.end - activeTrigger.start) * 0.96;
-          window.scrollTo(0, endPos);
+          window.scrollTo({ top: endPos, behavior: 'instant' });
           ScrollTrigger.update();
         }
-        renderFrame(TOTAL_FRAMES - 1, true);
+        restoringPosition = false;
+        renderFrame(last, true);
       });
     }
 
     return () => {
-      cancelled = true;
-      if (progressRaf) cancelAnimationFrame(progressRaf);
-      ro.disconnect();
+      cancelAnimationFrame(restoreId);
+      cleanup();
       mm.revert();
     };
   }, []);

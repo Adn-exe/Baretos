@@ -8,7 +8,9 @@ import { ArrowUpRightIcon } from './icons';
 const palette = (slide: Product) => ({'--light': slide.light, '--shadow': slide.shadow}) as CSSProperties;
 
 const backdrop = (product: Product) => `/assets/scenes/${product.file}.webp`;
-const badge = (product: Product) => `/assets/profile/${product.flyer}-badge.png`;
+const badge = (product: Product) => product.brand === 'Bumbee'
+  ? '/assets/brands/bumbee-logo.png'
+  : `/assets/profile/${product.flyer}-badge.png`;
 
 async function decodeImage(src: string) {
   const image = new Image();
@@ -22,12 +24,21 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
   const [direction, setDirection] = useState(1);
   const [origin, setOrigin] = useState('88% 88%');
   const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
   const request = useRef(0);
   const touch = useRef<[number, number] | null>(null);
   const host = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (slides.length <= 1 || paused) return;
+    const element = host.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || slides.length <= 1 || paused) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const timer = window.setInterval(() => {
@@ -35,7 +46,7 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
     }, 4500);
 
     return () => window.clearInterval(timer);
-  }, [current, paused, slides.length]);
+  }, [current, paused, visible, slides.length]);
 
   async function select(next: number, point = '88% 88%') {
     const ticket = ++request.current;
@@ -62,7 +73,7 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
         <em key={slide.file} className={previous === null ? undefined : 'filling'} style={headingStyle}>best.</em>
       </h2>
     </div>
-    <section ref={host} className="showcase relative isolate overflow-hidden" aria-label="BanaKnows flavours" aria-roledescription="carousel"
+    <section ref={host} className="showcase relative isolate overflow-hidden" data-visible={visible} aria-label="BanaKnows and Bumbee flavours" aria-roledescription="carousel"
     onMouseEnter={() => setPaused(true)}
     onMouseLeave={() => setPaused(false)}
     onFocusCapture={() => setPaused(true)}
@@ -91,10 +102,10 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
       const entering = index === current && previous !== null;
       return <div key={index} aria-hidden={index !== current} className={'scene absolute inset-0' + (entering ? ' entering' : '')}
         style={{...palette(product), '--origin': origin} as CSSProperties}>
-        <img className="scene-backdrop" src={backdrop(product)} alt="" draggable={false} />
+        <img className="scene-backdrop" src={backdrop(product)} loading="lazy" alt="" draggable={false} />
         <div className="scene-pack">
           <div className="pack-surface" style={{'--silhouette': `url("${imagePath(product)}")`} as CSSProperties}>
-            <img src={imagePath(product)} alt={product.brand + ' ' + product.name + ' pack'} draggable={false}/>
+            <img src={imagePath(product)} loading="lazy" alt={product.brand + ' ' + product.name + ' pack'} draggable={false}/>
           </div>
         </div>
 
@@ -116,7 +127,7 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
       })}
     </div>
     <div className="previews" role="group" aria-label="Choose another flavour">
-      {Array.from({length:slides.length - 1}, (_,offset) => {
+      {Array.from({length:Math.min(4, slides.length - 1)}, (_,offset) => {
         const index = (current + offset + 1) % slides.length;
         const product = slides[index];
         return <button key={offset} type="button" style={palette(product)} aria-label={`Show ${product.brand} ${product.name}`}
@@ -124,7 +135,7 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
             const box = host.current!.getBoundingClientRect();
             const thumb = e.currentTarget.getBoundingClientRect();
             void select(current + offset + 1, `${thumb.left + thumb.width/2 - box.left}px ${thumb.top + thumb.height/2 - box.top}px`);
-          }}><img src={imagePath(product)} alt=""/></button>;
+          }}><img src={imagePath(product)} loading="lazy" alt=""/></button>;
       })}
     </div>
     <span className="sr-only" aria-live="polite" aria-atomic="true">

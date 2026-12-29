@@ -76,7 +76,7 @@ const description = 'Explore BanaKnows Kerala Nendran banana chips and Bumbee po
   </section>
   <WhyChooseUsHome />
   <section class="wrap discover" id="discover" aria-labelledby="discover-heading">
-    <OrbitSlider slides={featuredProducts} client:load />
+    <OrbitSlider slides={featuredProducts} client:visible={{rootMargin: "500px"}} />
   </section>
 </Site>
 <script>
@@ -187,6 +187,7 @@ const description = 'Explore BanaKnows Kerala Nendran banana chips and Bumbee po
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
     transform-origin: center center;
     will-change: transform;
   }

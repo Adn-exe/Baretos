@@ -15,7 +15,13 @@
     "brand": "Bumbee",
     "shadow": "#344e32",
     "light": "#bfd894",
-    "tastingNote": "Smooth, savoury onion and herb flavour with a satisfying crunch."
+    "tastingNote": "Smooth, savoury onion and herb flavour with a satisfying crunch.",
+    "showcase": {
+      "order": 2,
+      "accent": "#48752a",
+      "badge": "Bumbee",
+      "tagline": "Creamy onion, herbs and a crisp potato bite."
+    }
   },
   {
     "name": "Lemon Chilli",
@@ -33,7 +39,13 @@
     "brand": "Bumbee",
     "shadow": "#295334",
     "light": "#d0e7a0",
-    "tastingNote": "A punch of jalapeño heat on crisp, ridged potato chips."
+    "tastingNote": "A punch of jalapeño heat on crisp, ridged potato chips.",
+    "showcase": {
+      "order": 4,
+      "accent": "#246b50",
+      "badge": "Bumbee",
+      "tagline": "Ridged potato chips with a jalapeño kick."
+    }
   },
   {
     "name": "Classic Pink Salt",
@@ -46,7 +58,7 @@
     "flyer": "pink-salt",
     "flavourProfile": "Delicate · Savoury · Balanced · Classic",
     "showcase": {
-      "order": 5,
+      "order": null,
       "accent": "#bc486b",
       "badge": "Authentic Taste",
       "tagline": "Pure simplicity. Beautifully balanced."
@@ -80,7 +92,7 @@
     "flyer": "lemon-chilli",
     "flavourProfile": "Zesty · Tangy · Spicy · Vibrant",
     "showcase": {
-      "order": 2,
+      "order": 3,
       "accent": "#718012",
       "badge": "Chef’s Choice",
       "tagline": "A zesty spark. A fiery finish."
@@ -97,7 +109,7 @@
     "flyer": "peri-peri",
     "flavourProfile": "Fiery · Spicy · Savoury · Bold",
     "showcase": {
-      "order": 4,
+      "order": null,
       "accent": "#c65012",
       "badge": "Spicy Lovers",
       "tagline": "A fiery kick. An irresistible crunch."
@@ -114,7 +126,7 @@
     "flyer": "tangy-tomato",
     "flavourProfile": "Tangy · Savoury · Bold · Flavourful",
     "showcase": {
-      "order": 3,
+      "order": 5,
       "accent": "#c02c30",
       "badge": "People’s Favorite",
       "tagline": "A little tang. A lot of character."

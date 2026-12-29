@@ -1,11 +1,11 @@
 import catalog from './products.json';
 
 export const products = catalog;
-export const featuredProducts = products
-  .filter(product => product.showcase !== undefined)
-  .sort((a, b) => a.showcase.order - b.showcase.order);
-export type FeaturedProduct = (typeof featuredProducts)[number];
 export type Product = (typeof products)[number];
+export type FeaturedProduct = Extract<Product, { showcase: { order: number } }>;
+export const featuredProducts = products
+  .filter((product): product is FeaturedProduct => typeof product.showcase?.order === 'number')
+  .sort((a, b) => a.showcase.order - b.showcase.order);
 export const packImage = (product: Product) => `/assets/${product.file}.webp`;
 export const ranges = [...new Set(products.map(product => product.brand))];
 // Preserve existing links to each range when using the brand spellings from the profile.

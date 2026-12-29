@@ -150,10 +150,10 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
         track,
         {
           yPercent: -(i * 100) / PHRASES.length,
-          duration: 0.52,
+          duration: 0.32,
           ease: 'power3.inOut'
         },
-        i * 1.05
+        i * 0.5
       );
     }
 
@@ -164,10 +164,11 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
 
   // Smoothly animate progress bar toward live load progress
   useEffect(() => {
-    const target = ready ? 100 : Math.min(99, Math.max(0, progress));
-    gsap.to(displayPct.current, {
+    if (ready) return;
+    const target = Math.min(99, Math.max(0, progress));
+    const tween = gsap.to(displayPct.current, {
       value: target,
-      duration: 0.4,
+      duration: 0.14,
       ease: 'power2.out',
       onUpdate: () => {
         const v = Math.round(displayPct.current.value);
@@ -179,6 +180,7 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
         }
       }
     });
+    return () => { tween.kill(); };
   }, [progress, ready]);
 
   // Curtain-up exit transition once ready
@@ -188,8 +190,6 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
 
     const tl = gsap.timeline({
       onComplete: () => {
-        document.documentElement.style.overflow = '';
-        window.dispatchEvent(new CustomEvent('baretos:scroll-lock', { detail: { locked: false } }));
         setHidden(true);
         onComplete();
       }
@@ -197,7 +197,7 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
 
     tl.to(displayPct.current, {
       value: 100,
-      duration: 0.25,
+        duration: 0.16,
       ease: 'power2.out',
       onUpdate: () => {
         if (fillRef.current) {
@@ -215,7 +215,7 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
         {
           opacity: 0,
           y: -24,
-          duration: 0.35,
+          duration: 0.25,
           ease: 'power2.in'
         },
         '+=0.05'
@@ -226,7 +226,7 @@ export function SequencePreloader({ progress, ready, onComplete }: SequencePrelo
       rootRef.current,
       {
         yPercent: -100,
-        duration: 0.82,
+        duration: 0.62,
         ease: 'power4.inOut'
       },
       '-=0.18'
