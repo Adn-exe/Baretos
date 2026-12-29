@@ -26,7 +26,7 @@ export const crunchReasons = [
   },
   {
     title: 'Seasoned Potato Chips',
-    text: 'Bumbee pairs a light potato crunch with Creamy Onion, Saucy Tomato or a zesty Lemon Chilli seasoning.',
+    text: 'Bumbee pairs a light potato crunch with Creamy Onion, Saucy Tomato, Lemon Chilli or Jalapeño.',
     icon: 'crunch'
   }
 ];

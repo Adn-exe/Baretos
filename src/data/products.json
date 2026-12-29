@@ -27,6 +27,15 @@
     "tastingNote": "Zesty citrus brightness balanced with a gentle chilli kick."
   },
   {
+    "name": "Jalapeño",
+    "file": "bumbee-jalapeno",
+    "colour": "#dbe9bd",
+    "brand": "Bumbee",
+    "shadow": "#295334",
+    "light": "#d0e7a0",
+    "tastingNote": "A punch of jalapeño heat on crisp, ridged potato chips."
+  },
+  {
     "name": "Classic Pink Salt",
     "file": "classic-pink-salt-01",
     "colour": "#f4e8c8",

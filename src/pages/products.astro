@@ -12,11 +12,7 @@ const rangeNotes: Record<string, string> = {
   BanaKnows: 'Made with Kerala-grown Nendran bananas and hygienically packed. Zero palm oil, zero trans fat and zero cholesterol.',
   Bumbee: 'Bold, crunchy contemporary snacks crafted by Baretos International for everyday snacking.'
 };
-const backLineup = [
-  { file: 'bumbee-saucytomato', label: 'Bumbee Saucy Tomato' },
-  { file: 'bumbee-creamyonion', label: 'Bumbee Creamy Onion' },
-  { file: 'bumbee-lemonchilli', label: 'Bumbee Lemon Chilli' }
-];
+const backLineup = products.filter(product => product.brand === 'Bumbee');
 const frontLineup = [
   { file: 'classic-pink-salt-01', label: 'BanaKnows Classic Pink Salt' },
   { file: 'jalapeno-01', label: 'BanaKnows Jalapeño' },
@@ -63,8 +59,8 @@ const frontLineup = [
           <div class="catalog-lineup" role="group" aria-label="All Baretos products — select any pack to jump to its details">
             <div class="lineup-row lineup-back">
               {backLineup.map(item => (
-                <a class="lineup-link" href={`#product-${item.file}`} aria-label={`Jump to ${item.label}`} title={item.label}>
-                  <img src={`/assets/${item.file}.webp`} alt={item.label} loading="eager" />
+                <a class="lineup-link" href={`#product-${item.file}`} aria-label={`Jump to Bumbee ${item.name}`} title={`Bumbee ${item.name}`}>
+                  <img src={packImage(item)} alt={`Bumbee ${item.name}`} loading="eager" />
                 </a>
               ))}
             </div>
@@ -149,8 +145,10 @@ const frontLineup = [
   const resetBtn = document.querySelector<HTMLButtonElement>('#reset-search');
   const ranges = Array.from(document.querySelectorAll<HTMLElement>('.product-range'));
 
+  const searchKey = (value: string) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
   function filterProducts(rawQuery: string) {
-    const query = rawQuery.trim().toLowerCase();
+    const query = searchKey(rawQuery);
     let totalVisible = 0;
 
     ranges.forEach(section => {
@@ -158,7 +156,7 @@ const frontLineup = [
       let sectionVisible = 0;
 
       cards.forEach(card => {
-        const text = card.dataset.search || '';
+        const text = searchKey(card.dataset.search || '');
         const match = !query || text.includes(query);
         card.hidden = !match;
         if (match) sectionVisible++;
@@ -273,8 +271,9 @@ const frontLineup = [
     filter:drop-shadow(0 10px 14px #28140844);
   }
   .lineup-back .lineup-link:nth-child(1) {transform:rotate(-8deg) translateY(8px)}
-  .lineup-back .lineup-link:nth-child(2) {transform:translateY(-4px);z-index:1}
-  .lineup-back .lineup-link:nth-child(3) {transform:rotate(8deg) translateY(8px)}
+  .lineup-back .lineup-link:nth-child(2) {transform:rotate(-3deg) translateY(-4px);z-index:1}
+  .lineup-back .lineup-link:nth-child(3) {transform:rotate(3deg) translateY(-4px);z-index:1}
+  .lineup-back .lineup-link:nth-child(4) {transform:rotate(8deg) translateY(8px)}
   .lineup-front {position:relative;z-index:2}
   .lineup-front .lineup-link {
     width:clamp(64px,8vw,102px);
