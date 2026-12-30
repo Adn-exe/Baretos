@@ -1,6 +1,6 @@
 # Baretos International | SEO report
 
-The site uses **https://www.baretos.in** as its preferred address, based on the existing company footer. This is a deployment assumption. Domain ownership, DNS, production redirects and Google indexing have not been verified.
+Vercel builds use **https://baretos.vercel.app** while the site is being tested. Local builds retain the **https://www.baretos.in** default. Set SITE_URL explicitly on Vercel and redeploy when the custom domain is ready. Domain ownership, DNS, production redirects and Google indexing have not been verified.
 
 ## Verification results
 
@@ -43,7 +43,7 @@ All titles and descriptions are in the original HTML. The site uses Indian Engli
 
 ## Before and after deployment
 
-1. Confirm the primary hostname. If it differs from www.baretos.in, set SITE_URL in the production build environment to the final HTTPS origin, such as https://baretos.in, and rebuild. The domain setting does not change the sales email. Confirm the company details and social profile links with the client.
+1. Confirm the primary hostname. When switching from the Vercel alias, set SITE_URL in the production build environment to the final HTTPS origin, such as https://baretos.in, and rebuild. The domain setting does not change the sales email. Confirm the company details and social profile links with the client.
 2. Connect the chosen domain in Vercel. Configure the other hostname to redirect permanently to it, preserving paths. Check HTTPS, the root and www variants, the production Vercel alias, trailing slash behaviour and a nonexistent URL returning 404. Keep SITE_NOINDEX unset on production.
 3. Check the live HTML and HTTP headers for conflicting noindex directives. Verify /robots.txt, /sitemap.xml, /favicon.ico and all five /social/ images are public, return the right content types and require no sign-in. Confirm the share previews in the actual messaging apps.
 4. Verify the domain in [Google Search Console](https://search.google.com/search-console), submit sitemap.xml, and inspect the five live URLs. Check the selected canonicals and indexing status after crawling. Test the live markup using [Rich Results Test](https://search.google.com/test/rich-results) and [Schema.org Validator](https://validator.schema.org/).

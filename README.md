@@ -16,7 +16,7 @@ Edit `src/data/products.json` to update flavours, ranges and backgrounds. The fi
 
 ## Search and social previews
 
-The production origin defaults to `https://www.baretos.in`, the address listed by Baretos. Set the build environment variable `SITE_URL` to the final HTTPS origin if it differs. Rebuild after changing it. Keep the domain root free of subpaths. Redirect alternative hostnames to the chosen one in your host's domain settings.
+Vercel builds default to `https://baretos.vercel.app` for public testing. Local and other builds default to `https://www.baretos.in`. To simulate the live alias locally, use `VERCEL=1 npm run build`. On custom domain launch, set `SITE_URL=https://www.baretos.in` (or the chosen HTTPS origin) in Vercel Production and redeploy. The explicit override takes priority on all hosts. Keep the domain root free of subpaths. Redirect alternative hostnames to the chosen one in your host's domain settings.
 
 Vercel previews and builds with `SITE_NOINDEX=true` use noindex. Leave this variable unset on production. To run staging and production builds, respectively, from a shell:
 

@@ -2,8 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'parse5';
 import sharp from 'sharp';
-
-const origin = new URL(process.env.SITE_URL || 'https://www.baretos.in').origin;
+import { origin } from '../site-origin.mjs';
 const preview = process.env.VERCEL_ENV === 'preview' || process.env.SITE_NOINDEX === 'true';
 const read = path => readFileSync('dist/' + path, 'utf8');
 const sitemap = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
@@ -50,6 +49,10 @@ for (const url of sitemap) {
     assert(meta(prefix + 'image:alt'));
   }
   const graph = JSON.parse(one('script', n => n.type === 'application/ld+json').text)['@graph'];
+  for (const ref of JSON.stringify(graph).matchAll(/https:\/\/[^"]+/g)) {
+    const host = new URL(ref[0]).origin;
+    assert(host === origin || host === 'https://schema.org', url + ' unexpected schema origin ' + host);
+  }
   assert(graph.some(n => n['@id'] === url + '#page' && n.url === url));
   assert(graph.some(n => n['@id'] === origin + '/#organization'));
   if (url.endsWith('/products/')) {
