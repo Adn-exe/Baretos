@@ -6,7 +6,13 @@
     "brand": "Bumbee",
     "shadow": "#9b2920",
     "light": "#f79b74",
-    "tastingNote": "Rich, tangy tomato seasoning on crisp, light-textured snacks."
+    "tastingNote": "Rich, saucy tomato seasoning on crisp, light textured snacks.",
+    "showcase": {
+      "order": 8,
+      "accent": "#ae3625",
+      "badge": "Bumbee",
+      "tagline": "Saucy tomato tang in every crunch."
+    }
   },
   {
     "name": "Creamy Onion",
@@ -15,7 +21,7 @@
     "brand": "Bumbee",
     "shadow": "#344e32",
     "light": "#bfd894",
-    "tastingNote": "Smooth, savoury onion and herb flavour with a satisfying crunch.",
+    "tastingNote": "Smooth, savoury onion and creamy flavour with a satisfying crunch.",
     "showcase": {
       "order": 2,
       "accent": "#48752a",
@@ -30,7 +36,13 @@
     "brand": "Bumbee",
     "shadow": "#7c541a",
     "light": "#ffdb69",
-    "tastingNote": "Zesty citrus brightness balanced with a gentle chilli kick."
+    "tastingNote": "Zesty citrus brightness balanced with a gentle chilli kick.",
+    "showcase": {
+      "order": 6,
+      "accent": "#966110",
+      "badge": "Bumbee",
+      "tagline": "Bright citrus with a gentle chilli kick."
+    }
   },
   {
     "name": "Jalapeño",
@@ -58,7 +70,7 @@
     "flyer": "pink-salt",
     "flavourProfile": "Delicate · Savoury · Balanced · Classic",
     "showcase": {
-      "order": null,
+      "order": 9,
       "accent": "#bc486b",
       "badge": "Authentic Taste",
       "tagline": "Pure simplicity. Beautifully balanced."
@@ -109,7 +121,7 @@
     "flyer": "peri-peri",
     "flavourProfile": "Fiery · Spicy · Savoury · Bold",
     "showcase": {
-      "order": null,
+      "order": 7,
       "accent": "#c65012",
       "badge": "Spicy Lovers",
       "tagline": "A fiery kick. An irresistible crunch."

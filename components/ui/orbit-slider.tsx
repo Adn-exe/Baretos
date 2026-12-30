@@ -20,6 +20,7 @@ async function decodeImage(src: string) {
 
 export function OrbitSlider({slides}: {slides: Product[]}) {
   const [current, setCurrent] = useState(0);
+  const [previewSlots, setPreviewSlots] = useState(() => slides.slice(1).map((_, i) => i + 1));
   const [previous, setPrevious] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
   const [origin, setOrigin] = useState('88% 88%');
@@ -58,6 +59,8 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
     setDirection(next < current ? -1 : 1);
     setOrigin(point);
     setPrevious(current);
+    // Swap only the selected thumbnail so the other flavours stay in place.
+    setPreviewSlots(slots => slots.map(slot => slot === index ? current : slot));
     setCurrent(index);
   }
 
@@ -127,14 +130,13 @@ export function OrbitSlider({slides}: {slides: Product[]}) {
       })}
     </div>
     <div className="previews" role="group" aria-label="Choose another flavour">
-      {Array.from({length:Math.min(4, slides.length - 1)}, (_,offset) => {
-        const index = (current + offset + 1) % slides.length;
+      {previewSlots.map((index, offset) => {
         const product = slides[index];
         return <button key={offset} type="button" style={palette(product)} aria-label={`Show ${product.brand} ${product.name}`}
           title={product.brand + ' · ' + product.name} onClick={e => {
             const box = host.current!.getBoundingClientRect();
             const thumb = e.currentTarget.getBoundingClientRect();
-            void select(current + offset + 1, `${thumb.left + thumb.width/2 - box.left}px ${thumb.top + thumb.height/2 - box.top}px`);
+            void select(index, `${thumb.left + thumb.width/2 - box.left}px ${thumb.top + thumb.height/2 - box.top}px`);
           }}><img src={imagePath(product)} loading="lazy" alt=""/></button>;
       })}
     </div>
