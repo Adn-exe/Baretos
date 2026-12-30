@@ -1,8 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import { products, ranges, rangeAnchor, packImage } from '../data/catalog';
-const title = 'All products | Baretos';
-const description = 'Explore every Baretos flavour, from Saucy Tomato Bumbee snacks to Classic Pink Salt BanaKnows banana chips.';
+const title = 'BanaKnows Banana Chips & Bumbee Potato Chips | Baretos';
+const description = 'Browse five BanaKnows Kerala banana chip flavours and four Bumbee potato chip flavours, from Classic Pink Salt and Peri Peri to Creamy Onion and Jalapeño.';
 const rangeLogos: Record<string, string> = {
   BanaKnows: '/assets/brands/banaknows-logo.png',
   Bumbee: '/assets/brands/bumbee-logo.png'
@@ -24,12 +24,12 @@ const frontLineup = [
 <Site {title} {description}>
   <div class="product-page">
     <section class="catalog-banner" aria-labelledby="catalog-title">
-      <img class="catalog-bg" src="/assets/profile/crunch-panorama.webp" alt="" width="1920" height="1080" loading="eager" />
+      <img class="catalog-bg" fetchpriority="high" src="/assets/profile/crunch-panorama.webp" alt="" width="1920" height="1080" loading="eager" />
       <div class="wrap catalog-intro">
         <div class="catalog-copy">
           <p class="eyebrow">The Baretos collection</p>
           <h1 id="catalog-title">Pick your <em>crunch.</em></h1>
-          <p class="catalog-lead">Explore Bumbee Potato chips and BanaKnows Kerala banana chips crafted with selected Nendran bananas, zero palm oil, and zero trans fat.</p>
+          <p class="catalog-lead">Explore Bumbee ridged potato chips and BanaKnows banana chips made from Kerala-grown Nendran bananas. Both ranges have zero palm oil and zero trans fat.</p>
           <search class="product-search-wrap">
             <form class="product-search" id="product-search-form" role="search">
               <label class="sr-only" for="product-search">Search flavours or brands</label>

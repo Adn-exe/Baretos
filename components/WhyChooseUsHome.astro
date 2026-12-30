@@ -5,6 +5,7 @@ interface Props {
   showCta?: boolean;
 }
 const { showCta = true } = Astro.props;
+const Heading = showCta ? 'h2' : 'h1';
 ---
 
 <section class:list={['why-home', { 'why-home--page': !showCta }]} id="why-choose-us" aria-labelledby="why-home-title">
@@ -15,10 +16,10 @@ const { showCta = true } = Astro.props;
           <span class="dot" aria-hidden="true"></span>
           Why choose us
         </p>
-        <h2 id="why-home-title">
+        <Heading id="why-home-title">
           Direct Origin Quality<br />
           <span>You Can Taste.</span>
-        </h2>
+        </Heading>
         <p class="why-lead">
           We source Nendran bananas directly from Kerala growers for BanaKnows. For Bumbee, we cut potatoes into ridges that hold the seasoning. We prepare and pack both ranges with the same care.
         </p>
@@ -101,13 +102,14 @@ const { showCta = true } = Astro.props;
     border-radius: 50%;
     background: var(--leaf);
   }
-  .why-intro h2 {
+  .why-intro #why-home-title {
+    margin: 0;
     color: var(--ink);
     font-size: clamp(36px, 3.6vw, 52px);
     line-height: 1.04;
     letter-spacing: -0.025em;
   }
-  .why-intro h2 span {
+  .why-intro #why-home-title span {
     color: var(--muted);
     font-style: italic;
   }

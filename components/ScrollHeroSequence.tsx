@@ -489,7 +489,7 @@ export function ScrollHeroSequence() {
             width="360"
             height="148"
           />
-          <p className="seq-tagline">Rooted in Kerala. Crafted for the World.</p>
+          <h1 className="seq-tagline"><span className="sr-only">Baretos International banana and potato chips. </span>Rooted in Kerala. Crafted for the World.</h1>
           <a className="baretos-btn baretos-btn--gold" href="#discover">
             <span className="btn-label">Explore Our Ranges</span>
             <span className="btn-cap" aria-hidden="true">

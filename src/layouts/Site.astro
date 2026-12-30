@@ -8,21 +8,46 @@ import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import { ranges, rangeAnchor } from '../data/catalog';
+import { isPreview, pageMetadata, siteName } from '../data/seo';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const site = Astro.site!;
+const { canonical, image, schema } = pageMetadata(site, Astro.url.pathname, title, description);
+const imageAlt = 'Baretos International with BanaKnows banana chips and Bumbee potato chips';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#006938" />
   <meta name="description" content={description} />
+  <meta name="robots" content={isPreview ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  <link rel="canonical" href={canonical} />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="/assets/baretos.png" />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   <title>{title}</title>
 </head>
 <body id="top">
@@ -92,7 +117,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
           <p class="contact-links">
             <a href="mailto:sales@baretos.in">sales@baretos.in</a>
             <a href="tel:+918138950110">+91 8138 950 110</a>
-            <a href="https://www.baretos.in" target="_blank" rel="noopener noreferrer">www.baretos.in</a>
+            <a href={site.href}>{site.hostname}</a>
           </p>
         </address>
       </div>

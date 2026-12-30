@@ -13,3 +13,16 @@ Run `npm run build` to type-check and generate the site in `dist/`. Run `npm run
 ## Content
 
 Edit `src/data/products.json` to update flavours, ranges and backgrounds. The file field matches a WebP pack image in `public/assets/`. The first item appears first in the showcase.
+
+## Search and social previews
+
+The production origin defaults to `https://www.baretos.in`, the address listed by Baretos. Set the build environment variable `SITE_URL` to the final HTTPS origin if it differs. Rebuild after changing it. Keep the domain root free of subpaths. Redirect alternative hostnames to the chosen one in your host's domain settings.
+
+Vercel previews and builds with `SITE_NOINDEX=true` use noindex. Leave this variable unset on production. To run staging and production builds, respectively, from a shell:
+
+```sh
+SITE_URL=https://example.org SITE_NOINDEX=true npm run build
+npm run build
+```
+
+The build runs `scripts/check-seo.mjs`. To recheck existing output, use `npm run check:seo` with the same build environment. Page metadata lives in the page frontmatter, the shared layout and `src/data/seo.ts`. When adding a public page, register the path and a unique 1200 × 630 JPEG in `public/social/`. See [the SEO report](SEO-REPORT.md) for deployment checks.
