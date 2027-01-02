@@ -27,7 +27,7 @@ export function pageMetadata(site: URL, path: string, title: string, description
       logo: absolute('/assets/baretos.png'), foundingDate: '2025',
       email: 'sales@baretos.in', telephone: '+918138950110',
       address: {
-        '@type': 'PostalAddress', streetAddress: 'KINFRA Plot, Nadukani, Pallivayal PO',
+        '@type': 'PostalAddress', streetAddress: 'KINFRA A Plot, Nadukani, Pallivayal PO',
         addressLocality: 'Taliparamba, Kannur', addressRegion: 'Kerala', postalCode: '670142', addressCountry: 'IN'
       },
       brand: ['BanaKnows', 'Bumbee', 'Puffbee'].map(name => ({ '@type': 'Brand', name }))
