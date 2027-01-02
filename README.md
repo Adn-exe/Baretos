@@ -4,7 +4,7 @@ Astro generates a static homepage for the Baretos product catalog. React handles
 
 ## Local development
 
-Use Node.js 22.12 or later. Run `npm ci`, then `npm run dev`.
+Use Node.js 22.23.4 or later. Run `npm ci`, then `npm run dev`.
 
 ## Production
 
@@ -26,3 +26,9 @@ npm run build
 ```
 
 The build runs `scripts/check-seo.mjs`. To recheck existing output, use `npm run check:seo` with the same build environment. Page metadata lives in the page frontmatter, the shared layout and `src/data/seo.ts`. When adding a public page, register the path and a unique 1200 × 630 JPEG in `public/social/`. See [the SEO report](SEO-REPORT.md) for deployment checks.
+
+## Contact enquiries
+
+Copy `.env.example` to `.env` if needed. Set `PUBLIC_WEB3FORMS_ACCESS_KEY` to the Web3Forms form access key and restart the development server. Only use the public form key here. The static contact page includes it in the browser's HTML.
+
+Set the same variable in Vercel's Production environment and redeploy. Local environment files are ignored by Git. Use a separate test key in Preview if desired. Without a key the form is disabled and displays the sales email. After configuration, send a test enquiry and confirm receipt in the inbox associated with the key.

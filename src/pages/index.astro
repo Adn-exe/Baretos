@@ -19,14 +19,14 @@ const title = 'Baretos International | Kerala Banana Chips & Potato Chips';
 const description = 'Discover BanaKnows banana chips made from Kerala Nendran bananas and Bumbee ridged potato chips. Explore all nine flavours from Baretos International.';
 ---
 <Site {title} {description}>
-  <script is:inline>
+  <script>
     (function () {
       var hasHash = Boolean(window.location.hash && window.location.hash !== '#top');
       var sameOriginRef = false;
       try {
         sameOriginRef = Boolean(document.referrer) && new URL(document.referrer).origin === window.location.origin;
       } catch (e) {}
-      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var navEntry = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
       var isReload = Boolean(navEntry && navEntry.type === 'reload');
       var seenInSession = false;
       try {
@@ -37,13 +37,6 @@ const description = 'Discover BanaKnows banana chips made from Kerala Nendran ba
       }
     })();
   </script>
-  <noscript>
-    <style is:inline>
-      .seq-preloader, .seq-cue, .seq-canvas, .previews { display: none !important }
-      .seq-stage { background: #003e29 !important }
-      .seq-logo-lockup { opacity: 1 !important; pointer-events: auto !important }
-    </style>
-  </noscript>
   <ScrollHeroSequence client:load />
   <PurposeHero id="about" headingTag="h2" showLink />
   <section id="process" class="process" aria-labelledby="process-title">
@@ -174,6 +167,11 @@ const description = 'Discover BanaKnows banana chips made from Kerala Nendran ba
 </style>
 
 <style is:global>
+  @media (scripting: none) {
+      .seq-preloader, .seq-cue, .seq-canvas, .previews { display: none !important }
+      .seq-stage { background: #003e29 !important }
+      .seq-logo-lockup { opacity: 1 !important; pointer-events: auto !important }
+  }
   .seq-hero {
     position: relative;
     width: 100%;

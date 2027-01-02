@@ -1,6 +1,8 @@
 ---
 import Site from '../layouts/Site.astro';
 import Icon from '../../components/Icon.astro';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? '';
 ---
 
 <Site
@@ -63,7 +65,11 @@ import Icon from '../../components/Icon.astro';
         <h2 id="enquiry-form-title">Send us an <em>enquiry.</em></h2>
         <p class="form-sub">Fill in your details below and our team will get back to you promptly.</p>
 
-        <form id="partner-form" aria-labelledby="enquiry-form-title" novalidate>
+        <form id="partner-form" aria-labelledby="enquiry-form-title" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value={accessKey} />
+          <input type="hidden" name="from_name" value="Baretos website" />
+          <input type="hidden" name="subject" value="Baretos website enquiry" />
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="field-row">
             <div class="field">
               <label for="full-name">Full name <span class="req" aria-hidden="true">*</span></label>
@@ -71,6 +77,7 @@ import Icon from '../../components/Icon.astro';
                 type="text"
                 id="full-name"
                 name="name"
+                maxlength="100"
                 autocomplete="name"
                 enterkeyhint="next"
                 required
@@ -84,7 +91,8 @@ import Icon from '../../components/Icon.astro';
               <input
                 type="text"
                 id="company"
-                name="organization"
+                name="Company"
+                maxlength="150"
                 autocomplete="organization"
                 enterkeyhint="next"
               />
@@ -98,6 +106,7 @@ import Icon from '../../components/Icon.astro';
                 type="email"
                 id="email"
                 name="email"
+                maxlength="254"
                 autocomplete="email"
                 autocorrect="off"
                 autocapitalize="none"
@@ -114,7 +123,8 @@ import Icon from '../../components/Icon.astro';
               <input
                 type="tel"
                 id="phone"
-                name="tel"
+                name="Phone"
+                maxlength="32"
                 autocomplete="tel"
                 inputmode="tel"
                 enterkeyhint="next"
@@ -126,19 +136,19 @@ import Icon from '../../components/Icon.astro';
             <legend>Enquiry type</legend>
             <div class="choice-pills">
               <label class="choice-pill">
-                <input type="radio" name="enquiryType" value="Retail & Supermarkets" checked />
+                <input type="radio" name="Enquiry type" value="Retail & Supermarkets" checked />
                 <span>Retail &amp; Supermarkets</span>
               </label>
               <label class="choice-pill">
-                <input type="radio" name="enquiryType" value="Distribution & Wholesale" />
+                <input type="radio" name="Enquiry type" value="Distribution & Wholesale" />
                 <span>Distribution</span>
               </label>
               <label class="choice-pill">
-                <input type="radio" name="enquiryType" value="Export & Import" />
+                <input type="radio" name="Enquiry type" value="Export & Import" />
                 <span>Export &amp; Import</span>
               </label>
               <label class="choice-pill">
-                <input type="radio" name="enquiryType" value="General Enquiry" />
+                <input type="radio" name="Enquiry type" value="General Enquiry" />
                 <span>General</span>
               </label>
             </div>
@@ -148,15 +158,15 @@ import Icon from '../../components/Icon.astro';
             <legend>Brands of interest</legend>
             <div class="choice-pills">
               <label class="choice-pill">
-                <input type="checkbox" name="brands" value="BanaKnows" checked />
+                <input type="checkbox" name="Brands of interest" value="BanaKnows" checked />
                 <span>BanaKnows</span>
               </label>
               <label class="choice-pill">
-                <input type="checkbox" name="brands" value="Bumbee" />
+                <input type="checkbox" name="Brands of interest" value="Bumbee" />
                 <span>Bumbee</span>
               </label>
               <label class="choice-pill">
-                <input type="checkbox" name="brands" value="Puffbee" />
+                <input type="checkbox" name="Brands of interest" value="Puffbee" />
                 <span>Puffbee</span>
               </label>
             </div>
@@ -167,6 +177,7 @@ import Icon from '../../components/Icon.astro';
             <textarea
               id="message"
               name="message"
+              maxlength="4000"
               rows="4"
               required
               data-error="message-error"
@@ -174,16 +185,16 @@ import Icon from '../../components/Icon.astro';
             <span class="field-error" id="message-error">Please tell us a little about your enquiry.</span>
           </div>
 
-          <button class="baretos-btn baretos-btn--mobile-full submit-btn-wrap" type="submit">
+          <button class="baretos-btn baretos-btn--mobile-full submit-btn-wrap" type="submit" disabled={!accessKey}>
             <span class="btn-label">Send enquiry</span>
             <span class="btn-cap" aria-hidden="true">
               <span class="btn-ring"><Icon name="send" size={14} /></span>
             </span>
           </button>
 
-          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
-            <strong>Thank you for reaching out.</strong>
-            <p>Your email client should open with your enquiry pre-filled for <code>sales@baretos.in</code>. You can also reach us directly at <a href="tel:+918138950110">+91 8138 950 110</a>.</p>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden={!!accessKey}>
+            <strong>{!accessKey && 'Online enquiries are temporarily unavailable.'}</strong>
+            <p hidden={!!accessKey}>You can email us directly at <a href="mailto:sales@baretos.in">sales@baretos.in</a>.</p>
           </div>
         </form>
       </div>
@@ -240,8 +251,19 @@ import Icon from '../../components/Icon.astro';
   const form = document.querySelector<HTMLFormElement>('#partner-form');
   const statusBox = document.querySelector<HTMLElement>('#form-status');
 
-  if (form) {
-    const controls = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea');
+  if (form && statusBox && !form.querySelector('button[type="submit"]:disabled')) {
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.querySelector('.btn-label')!;
+    const controls = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-error]');
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([type=hidden]), textarea');
+    form.noValidate = true;
+
+    const showStatus = (message: string, failed = false) => {
+      statusBox.querySelector('strong')!.textContent = message;
+      statusBox.querySelector('p')!.hidden = !failed;
+      statusBox.classList.toggle('is-error', failed);
+      statusBox.hidden = false;
+    };
 
     const linkError = (el: HTMLElement, shown: boolean) => {
       const errorId = el.dataset.error;
@@ -255,7 +277,8 @@ import Icon from '../../components/Icon.astro';
     };
 
     const syncField = (el: HTMLInputElement | HTMLTextAreaElement) => {
-      const invalid = el.matches(':user-invalid') || (el.dataset.touched === 'true' && !el.checkValidity());
+      el.setCustomValidity(el.value.trim() ? '' : 'Please complete this field.');
+      const invalid = el.dataset.touched === 'true' && !el.validity.valid;
       el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
       linkError(el, invalid);
     };
@@ -267,41 +290,79 @@ import Icon from '../../components/Icon.astro';
         syncField(el);
       });
       el.addEventListener('input', () => {
-        if (el.getAttribute('aria-invalid') === 'true') syncField(el);
+        if (el.dataset.touched) syncField(el);
       });
     });
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('input', () => {
+      if (!button.disabled) statusBox.hidden = true;
+    });
+
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
+      if (button.disabled) return;
+      const fieldsData = new FormData(form);
+      if (!fieldsData.get('access_key') || fieldsData.has('botcheck')) return;
 
       controls.forEach(el => {
         el.dataset.touched = 'true';
         syncField(el);
-        if (!el.checkValidity() && !firstInvalid) firstInvalid = el;
       });
-
-      if (firstInvalid) {
-        (firstInvalid as HTMLElement).focus();
+      const invalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (invalid) {
+        invalid.focus();
         return;
       }
 
-      const data = new FormData(form);
-      const name = String(data.get('name') || '').trim();
-      const org = String(data.get('organization') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const phone = String(data.get('tel') || '').trim();
-      const enquiryType = String(data.get('enquiryType') || 'General Enquiry');
-      const brands = data.getAll('brands').map(String).join(', ') || 'Not specified';
-      const message = String(data.get('message') || '').trim();
+      // Send only the intended fields, in the order the sales team reads them.
+      const value = (field: string) => String(fieldsData.get(field) ?? '').trim();
+      const enquiry = value('Enquiry type');
+      const data = new FormData();
+      data.set('access_key', value('access_key'));
+      data.set('from_name', value('from_name'));
+      data.set('subject', 'Baretos | ' + enquiry.replace(/[\r\n]+/g, ' '));
+      data.set('name', value('name'));
+      data.set('email', value('email'));
+      data.set('Phone', value('Phone') || 'Not provided');
+      data.set('Company', value('Company') || 'Not provided');
+      data.set('Enquiry type', enquiry);
+      data.set('Brands of interest', fieldsData.getAll('Brands of interest').join(', ') || 'Not specified');
+      data.set('message', value('message'));
 
-      const subject = encodeURIComponent(`[${enquiryType}] Partnership Enquiry from ${name}${org ? ` (${org})` : ''}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nCompany / Store: ${org || 'N/A'}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\nEnquiry Type: ${enquiryType}\nBrands of Interest: ${brands}\n\nMessage:\n${message}`
-      );
-
-      if (statusBox) statusBox.hidden = false;
-      window.location.href = `mailto:sales@baretos.in?subject=${subject}&body=${body}`;
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 20000);
+      fields.forEach(field => { field.disabled = true; });
+      button.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      label.textContent = 'Sending…';
+      statusBox.hidden = true;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data,
+          signal: controller.signal
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          showStatus('We couldn’t send your enquiry. Please try again.', true);
+          return;
+        }
+        form.reset();
+        controls.forEach(el => {
+          delete el.dataset.touched;
+          el.setCustomValidity('');
+        });
+        showStatus('Thank you. Your enquiry has been sent to Baretos.');
+      } catch {
+        showStatus('We couldn’t confirm delivery. Please check your connection and try again.', true);
+      } finally {
+        window.clearTimeout(timer);
+        form.removeAttribute('aria-busy');
+        fields.forEach(field => { field.disabled = false; });
+        button.disabled = false;
+        label.textContent = 'Send enquiry';
+      }
     });
   }
 </script>
@@ -556,6 +617,9 @@ import Icon from '../../components/Icon.astro';
     line-height: 1;
   }
 
+  .submit-btn-wrap:disabled { opacity: .65; cursor: not-allowed; }
+  form[aria-busy] .submit-btn-wrap { cursor: wait; }
+  .form-status.is-error { background: #fff2ea; border-color: #a83620; color: #832c1c; }
   .form-status {
     padding: 16px 20px;
     border-radius: 18px 6px 18px 6px;
